@@ -1,10 +1,16 @@
 import type { NextConfig } from "next";
 import { withBotId } from "botid/next/config";
+import { legacyHostRedirects } from "./lib/siteHosts";
 
 const nextConfig: NextConfig = {
   // English and Korean pages each have their own root layout (app/(en), app/(ko)/ko),
   // so an unmatched address gets app/global-not-found.tsx, which brings its own document.
   experimental: { globalNotFound: true },
+  // The old vercel.app addresses and www move to gtolite.com, so search engines
+  // carry their standing over and shared links keep working.
+  redirects() {
+    return Promise.resolve(legacyHostRedirects());
+  },
   // Cross-origin isolation unlocks SharedArrayBuffer, which the postflop solver
   // needs to run its threaded WASM build (lib/postflopSolver/wasm/loadWeb.ts);
   // without it, solves fall back to one thread. Every resource the page
