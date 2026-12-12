@@ -4,7 +4,7 @@
 
 Poker ranges and a postflop solver in your browser. Free and open source, no sign-up.
 
-**Try it: [gto-lite-beryl.vercel.app](https://gto-lite-beryl.vercel.app)** · [Preflop range charts](https://gto-lite-beryl.vercel.app/ranges) · [한국어 사이트](https://gto-lite-beryl.vercel.app/ko)
+**Try it: [gtolite.com](https://gtolite.com)** · [Preflop range charts](https://gtolite.com/ranges) · [한국어 사이트](https://gtolite.com/ko)
 
 ![A flop solved in gtoLite: the button's strategy on K72 rainbow after the big blind checks](docs/screenshot.jpg)
 
@@ -41,7 +41,7 @@ What is simplified to get there:
 - Postflop is a real solve of a smaller game: heads-up only, a short menu of bet sizes, at most a raise and a re-raise per street.
 - Everyone at the table has the same stack.
 
-The [About page](https://gto-lite-beryl.vercel.app/about) has the full account.
+The [About page](https://gtolite.com/about) has the full account.
 
 ## Development
 
