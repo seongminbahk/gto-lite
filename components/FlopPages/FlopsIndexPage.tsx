@@ -31,7 +31,7 @@ export function FlopsIndexPage({ locale, data }: { locale: Locale; data: FlopPag
                     href={localePath(locale, flopPath({ spot, board }))}
                     className="rounded border border-line-strong px-2 py-1 font-mono text-sm text-ink-muted hover:bg-raised hover:text-ink"
                   >
-                    {board.cards.join("")}
+                    {copy.boardName({ spot, board })}
                   </Link>
                 </li>
               ))}

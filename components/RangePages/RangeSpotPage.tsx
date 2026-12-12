@@ -9,6 +9,11 @@ import { edgeQuestions, mixedHandShares, rangeDiff } from "@/lib/seo/spotInsight
 import { otherSeats, otherStacks, relatedSpots, RANGES_INDEX_PATH, spotPath, type SpotPage } from "@/lib/seo/spotPages";
 import type { NeighborSpot, SolvedSpot } from "@/lib/seo/spotSolve";
 import { rangeStats } from "@/lib/seo/spotSummary";
+import { conceptsForRange, flopPagesForRange } from "@/lib/seo/crossLinks";
+import { flopCopy } from "@/lib/seo/flopCopy";
+import { FLOP_DATA } from "@/lib/seo/flopData";
+import { FLOPS_INDEX_PATH, flopPath, FLOP_SPOTS } from "@/lib/seo/flopPages";
+import { ConceptLinks } from "./ConceptLinks";
 import { PageChrome } from "./PageChrome";
 import { StaticRangeChart } from "./StaticRangeChart";
 
@@ -125,6 +130,8 @@ export function RangeSpotPage({
       <SpotLinks heading={copy.related(page)} pages={relatedSpots(page)} label={copy.relatedChip} href={href} />
       <SpotLinks heading={copy.otherStacks(page)} pages={otherStacks(page)} label={(p) => `${p.stackBb}bb`} href={href} />
       <SpotLinks heading={copy.otherSeats(page)} pages={otherSeats(page)} label={copy.seatChip} href={href} />
+      <FlopLinks locale={locale} page={page} />
+      <ConceptLinks heading={copy.conceptsHeading} ids={conceptsForRange(page)} locale={locale} />
     </PageChrome>
   );
 }
@@ -145,6 +152,40 @@ function SpotLinks({ heading, pages, label, href }: { heading: string; pages: Sp
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/** Solved flops from the pot this range leads to, a few per pot, and the way to all of them. */
+function FlopLinks({ locale, page }: { locale: Locale; page: SpotPage }) {
+  const pages = flopPagesForRange(page, FLOP_DATA);
+  if (pages.length === 0) return null;
+  const copy = flopCopy(locale);
+  const href = (p: string) => localePath(locale, p);
+  return (
+    <section className="flex flex-col gap-2">
+      <h2 className="text-base font-semibold text-ink">{rangeCopy(locale).flopsHeading}</h2>
+      {FLOP_SPOTS.map((spot) => {
+        const boards = pages.filter((p) => p.spot.slug === spot.slug);
+        if (boards.length === 0) return null;
+        return (
+          <div key={spot.slug} className="flex flex-col gap-1.5">
+            <h3 className="text-sm font-medium text-ink-muted">{copy.potName(boards[0])}</h3>
+            <ul className="flex flex-wrap gap-2">
+              {boards.map((p) => (
+                <li key={p.board.slug}>
+                  <Link href={href(flopPath(p))} className={CHIP}>
+                    {copy.boardName(p)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+      <Link href={href(FLOPS_INDEX_PATH)} className="text-sm text-accent underline-offset-2 hover:underline">
+        {copy.allFlops} →
+      </Link>
     </section>
   );
 }

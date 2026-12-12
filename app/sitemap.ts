@@ -7,7 +7,13 @@ import { LEARN_PATH } from "@/lib/seo/learnContent";
 import { allFlopPages, FLOPS_INDEX_PATH, flopPath } from "@/lib/seo/flopPages";
 import { FLOP_DATA } from "@/lib/seo/flopData";
 
-type Page = { path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number };
+type Page = {
+  path: string;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  priority: number;
+  /** When the page's content last changed, where that is known: the flop pages carry the date they were solved. */
+  lastModified?: string;
+};
 
 const LOCALES: Locale[] = ["en", "ko"];
 
@@ -19,7 +25,7 @@ const PAGES: Page[] = [
   { path: LEARN_PATH, changeFrequency: "monthly", priority: 0.7 },
   { path: FLOPS_INDEX_PATH, changeFrequency: "monthly", priority: 0.8 },
   ...allSpotPages().map((page): Page => ({ path: spotPath(page), changeFrequency: "monthly", priority: 0.7 })),
-  ...allFlopPages(FLOP_DATA).map((page): Page => ({ path: flopPath(page), changeFrequency: "monthly", priority: 0.7 })),
+  ...allFlopPages(FLOP_DATA).map((page): Page => ({ path: flopPath(page), changeFrequency: "monthly", priority: 0.7, lastModified: FLOP_DATA.generatedAt })),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -31,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.flatMap((page) =>
     LOCALES.map((locale) => ({
       url: url(locale, page.path),
+      ...(page.lastModified ? { lastModified: page.lastModified } : {}),
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       alternates: { languages: { en: url("en", page.path), ko: url("ko", page.path), "x-default": url("en", page.path) } },

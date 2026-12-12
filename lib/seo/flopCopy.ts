@@ -30,6 +30,10 @@ export interface FlopCopy {
   faqHeading: string;
   faq: (page: FlopPage, d: FlopBoardData) => FaqItem[];
   allFlops: string;
+  /** Over the links to the preflop ranges that lead to this pot. */
+  rangesLinkHeading: string;
+  /** Over the links to the concepts behind this flop. */
+  conceptsHeading: string;
   index: { title: string; heading: string; description: string; intro: string[] };
   method: string;
 }
@@ -104,6 +108,8 @@ const en: FlopCopy = {
     return items;
   },
   allFlops: "All flop strategies",
+  rangesLinkHeading: "Preflop ranges into this pot",
+  conceptsHeading: "Concepts behind this flop",
   index: {
     title: "Flop Strategy by Board — 6-Max Cash, Solved",
     heading: "Flop strategy by board",
@@ -173,6 +179,8 @@ const ko: FlopCopy = {
     return items;
   },
   allFlops: "플랍 전략 전체",
+  rangesLinkHeading: "이 팟으로 오는 프리플랍 레인지",
+  conceptsHeading: "이 플랍과 관련된 개념",
   index: {
     title: "보드별 홀덤 플랍 전략 — 6맥스 캐시 솔버 결과",
     heading: "보드별 플랍 전략",

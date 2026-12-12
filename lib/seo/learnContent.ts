@@ -1,19 +1,15 @@
 import type { Locale } from "@/lib/i18n/messages";
 import { NOTES, type KnowledgeNote } from "@/lib/explain/knowledge/notes";
-import { spotPath, type SpotPage } from "./spotPages";
-import { FLOPS_INDEX_PATH } from "./flopPages";
+import { BB_VS_BTN, BTN_OPEN, BUBBLE_10, flopLink, MTT_20, PUSH_10, SB_OPEN, type ConceptLink } from "./featuredLinks";
+import { LEARN_PATH } from "./learnPath";
 
 // The /learn page: the concept notes the AI explanation draws on, written for
 // this project, shown to readers as one glossary grouped by topic.
 
-export const LEARN_PATH = "/learn";
+export { LEARN_PATH };
+export type { ConceptLink };
 
 type Text = Record<Locale, string>;
-
-export interface ConceptLink {
-  label: Text;
-  path: string;
-}
 
 export interface Concept {
   id: string;
@@ -27,20 +23,6 @@ export interface ConceptGroup {
   title: Text;
   concepts: Concept[];
 }
-
-const spot = (page: SpotPage) => spotPath(page);
-const BTN_OPEN: ConceptLink = { label: { en: "BTN open, 100bb cash", ko: "100bb 캐시 BTN 오픈" }, path: spot({ format: "cash-6max", stackBb: 100, seat: "BTN", kind: "open" }) };
-const BB_VS_BTN: ConceptLink = {
-  label: { en: "BB vs BTN open, 100bb cash", ko: "100bb 캐시 BTN 오픈에 대한 BB" },
-  path: spot({ format: "cash-6max", stackBb: 100, seat: "BB", kind: "vs-open", opener: "BTN" }),
-};
-const PUSH_10: ConceptLink = { label: { en: "BTN push/fold, 10bb", ko: "10bb BTN 푸시/폴드" }, path: spot({ format: "mtt", stackBb: 10, seat: "BTN", kind: "open" }) };
-const SB_OPEN: ConceptLink = { label: { en: "SB first in, 100bb cash", ko: "100bb 캐시 SB 첫 진입" }, path: spot({ format: "cash-6max", stackBb: 100, seat: "SB", kind: "open" }) };
-const BUBBLE_10: ConceptLink = {
-  label: { en: "CO push/fold on the bubble, 10bb", ko: "버블 10bb CO 푸시/폴드" },
-  path: spot({ format: "mtt-bubble", stackBb: 10, seat: "CO", kind: "open" }),
-};
-const MTT_20: ConceptLink = { label: { en: "BTN open, 20bb MTT", ko: "20bb 토너먼트 BTN 오픈" }, path: spot({ format: "mtt", stackBb: 20, seat: "BTN", kind: "open" }) };
 
 const TITLES: Record<string, Text> = {
   "range-advantage": { en: "Range advantage", ko: "레인지 우위" },
@@ -73,7 +55,7 @@ const TITLES: Record<string, Text> = {
   "oop-raiser": { en: "Preflop raiser out of position", ko: "아웃 오브 포지션 프리플랍 레이저" },
 };
 
-const flop = (board: string, en: string, ko: string, spot = "btn-vs-bb"): ConceptLink => ({ label: { en, ko }, path: `${FLOPS_INDEX_PATH}/cash-6max/${spot}/${board}` });
+const flop = flopLink;
 
 const LINKS: Record<string, ConceptLink[]> = {
   "range-advantage": [flop("a72-rainbow", "A72 rainbow, BTN vs BB", "A72 레인보우, BTN vs BB")],
@@ -107,6 +89,21 @@ const GROUPS: { id: string; title: Text; ids: string[] }[] = [
   { id: "stacks", title: { en: "Stacks and pot types", ko: "스택과 팟 종류" }, ids: ["spr-low", "spr-mid", "spr-high", "three-bet-pot", "limped-pot", "blind-vs-blind"] },
   { id: "formats", title: { en: "Tournaments and cash", ko: "토너먼트와 캐시" }, ids: ["push-fold", "icm", "ante", "rake"] },
 ];
+
+/** A concept's name on the page, or its id if it has none. */
+export function conceptTitle(id: string, locale: Locale): string {
+  return TITLES[id]?.[locale] ?? id;
+}
+
+/** Whether a note with this id exists, so a link to it lands on an entry. */
+export function hasConcept(id: string): boolean {
+  return NOTES.some((n) => n.id === id);
+}
+
+/** The concepts that point to the page at `path` as their example, in the order the /learn page lists them. */
+export function conceptsLinkingTo(path: string): string[] {
+  return GROUPS.flatMap((g) => g.ids).filter((id) => LINKS[id]?.some((link) => link.path === path));
+}
 
 /** Every note in a group, each once; a note no group names goes under the last group. */
 export function conceptGroups(): ConceptGroup[] {

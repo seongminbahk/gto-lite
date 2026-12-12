@@ -12,6 +12,9 @@ describe("sitemap", () => {
     expect(entries).toHaveLength(2 * (5 + allSpotPages().length + allFlopPages(FLOP_DATA).length));
     expect(urls).toContain("/ranges/mtt/20bb/btn-open");
     expect(urls).toContain("/ko/ranges/cash-6max/100bb/co-open");
+    const flop = entries.find((e) => e.url.endsWith("/flops/cash-6max/btn-vs-bb/k72-rainbow"))!;
+    expect(flop.lastModified).toBe(FLOP_DATA.generatedAt);
+    expect(entries.find((e) => e.url.endsWith("/ranges"))!.lastModified).toBeUndefined();
     const koAbout = entries.find((e) => e.url.endsWith("/ko/about"))!;
     expect(koAbout.alternates?.languages).toMatchObject({
       en: expect.stringMatching(/\/about$/),

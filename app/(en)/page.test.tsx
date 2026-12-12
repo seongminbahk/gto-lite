@@ -10,6 +10,9 @@ describe("home page on the server", () => {
     expect(html).toMatch(/<h1[^>]*>Free GTO poker solver: preflop ranges, ICM and postflop<\/h1>/);
     expect(html).toContain("push/fold Nash ranges");
     expect(html).toContain('href="/about"');
+    expect(html).toContain('href="/flops"');
+    expect(html).toContain('href="/learn"');
+    expect(html).toContain(">BTN open, 100bb cash</a>");
     expect(html.indexOf("<header")).toBeLessThan(html.indexOf("<h1"));
   });
 
@@ -21,6 +24,9 @@ describe("home page on the server", () => {
     );
     expect(html).toMatch(/<h1[^>]*>무료 GTO 포커 솔버/);
     expect(html).toContain('href="/ko/about"');
+    expect(html).toContain('href="/ko/flops"');
+    expect(html).toContain('href="/ko/learn"');
+    expect(html).toContain(">100bb 캐시 BTN 오픈</a>");
   });
 
   it("names its twin in the other language", () => {

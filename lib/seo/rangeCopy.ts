@@ -44,6 +44,12 @@ export interface RangeCopy {
   related: (page: SpotPage) => string;
   relatedChip: (page: SpotPage) => string;
   allCharts: string;
+  /** A link to a range page from another kind of page, in words that say which spot it is. */
+  spotLink: (page: SpotPage) => string;
+  /** Over the links to flops this range's pot reaches. */
+  flopsHeading: string;
+  /** Over the links to the concepts behind this spot. */
+  conceptsHeading: string;
   compareHeading: string;
   compareLine: (page: SpotPage, c: SpotComparison) => string;
   mixedHeading: string;
@@ -58,8 +64,6 @@ export interface RangeCopy {
     seat: string;
     openHeading: string;
     vsOpenHeading: (stackBb: number) => string;
-    defender: string;
-    opener: string;
   };
   browseCharts: string;
 }
@@ -157,6 +161,12 @@ const en: RangeCopy = {
   related: (p) => (p.kind === "open" ? `Defending against the ${p.seat} open` : `The ${p.opener}'s open range`),
   relatedChip: (p) => (p.kind === "open" ? `${p.seat} open` : p.seat),
   allCharts: "All preflop charts",
+  spotLink: (p) =>
+    p.kind === "vs-open"
+      ? `${p.seat} vs ${p.opener} open, ${p.stackBb}bb ${en.formatShort[p.format]}`
+      : `${p.seat} open, ${p.stackBb}bb ${en.formatShort[p.format]}`,
+  flopsHeading: "Flops from this pot",
+  conceptsHeading: "Concepts behind this spot",
   compareHeading: "How it differs from the next spot",
   compareLine: (p, { other, diff }) => {
     const against = `${labelEn(other)} at ${other.stackBb}bb`;
@@ -208,8 +218,6 @@ const en: RangeCopy = {
     seat: "Seat",
     openHeading: "First in (everyone folds to you)",
     vsOpenHeading: (stackBb) => `Facing an open at ${stackBb}bb`,
-    defender: "You",
-    opener: "Opener",
   },
   browseCharts: "Browse preflop charts by seat and stack",
 };
@@ -277,6 +285,12 @@ const ko: RangeCopy = {
   related: (p) => (p.kind === "open" ? `${p.seat} 오픈에 대한 대응` : `${p.opener}의 오픈 레인지`),
   relatedChip: (p) => (p.kind === "open" ? `${p.seat} 오픈` : p.seat),
   allCharts: "프리플랍 차트 전체",
+  spotLink: (p) =>
+    p.kind === "vs-open"
+      ? `${p.stackBb}bb ${ko.formatShort[p.format]} ${p.opener} 오픈에 대한 ${p.seat}`
+      : `${p.stackBb}bb ${ko.formatShort[p.format]} ${p.seat} 오픈`,
+  flopsHeading: "이 팟의 플랍 전략",
+  conceptsHeading: "이 스팟과 관련된 개념",
   compareHeading: "이웃 스팟과 비교",
   compareLine: (p, { other, diff }) => {
     // Seat names take no particle: Korean readers say them in English, so 은/는 can't be chosen safely.
@@ -333,8 +347,6 @@ const ko: RangeCopy = {
     seat: "자리",
     openHeading: "첫 진입 (앞자리가 모두 폴드)",
     vsOpenHeading: (stackBb) => `${stackBb}bb 오픈에 대한 대응`,
-    defender: "내 자리",
-    opener: "오픈한 자리",
   },
   browseCharts: "자리와 스택별 프리플랍 차트 보기",
 };

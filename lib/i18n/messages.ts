@@ -26,6 +26,13 @@ const en = {
     home: "Back to the solver",
     startOver: "Start over",
   },
+  nav: {
+    label: "Sections",
+    ranges: "Ranges",
+    flops: "Flops",
+    learn: "Concepts",
+    popular: "Popular spots",
+  },
   hint: {
     text: "Pick an action under a seat to play the hand forward. The chart shows that seat's range.",
     learnMore: "How it works",
@@ -238,6 +245,13 @@ const ko: Messages = {
     copyFailed: "복사하지 못했습니다. 주소창의 주소를 쓰세요",
     home: "솔버로 돌아가기",
     startOver: "처음으로",
+  },
+  nav: {
+    label: "메뉴",
+    ranges: "레인지",
+    flops: "플랍 전략",
+    learn: "개념",
+    popular: "많이 찾는 스팟",
   },
   hint: {
     text: "좌석 아래의 액션을 눌러 핸드를 진행하세요. 표에는 그 좌석의 레인지가 나옵니다.",

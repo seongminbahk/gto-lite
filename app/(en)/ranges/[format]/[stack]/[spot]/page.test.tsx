@@ -38,4 +38,21 @@ describe("range spot page", () => {
     expect(html).toMatch(/href="\/ko\?[^"]*s=20/);
     expect((await koreanMetadata(props)).alternates).toMatchObject({ canonical: "/ko/ranges/mtt/20bb/btn-open" });
   });
+
+  it("links a cash range to the flops its pot reaches, and to the concepts behind it", async () => {
+    const cash = { params: Promise.resolve({ format: "cash-6max", stack: "100bb", spot: "btn-open" }), searchParams: Promise.resolve({}) } as never;
+    const html = renderToString(await RangeSpot(cash));
+    expect(html).toContain('href="/flops/cash-6max/btn-vs-bb/k72-rainbow"');
+    expect(html).toContain('href="/flops/cash-6max/bb-3bet-vs-btn/k72-rainbow"');
+    expect(html).toContain(">K72 rainbow</a>");
+    expect(html).toContain('href="/learn#rake"');
+    expect(html).toContain("Flops from this pot");
+    expect(html).toContain('href="/flops"');
+  });
+
+  it("links a tournament range to its concepts, and to no flops", async () => {
+    const html = renderToString(await RangeSpot(props));
+    expect(html).toContain('href="/learn#ante"');
+    expect(html).not.toContain("Flops from this pot");
+  });
 });

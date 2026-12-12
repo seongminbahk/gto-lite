@@ -11,6 +11,10 @@ import { breadcrumbJsonLd, faqJsonLd, serializeJsonLd } from "@/lib/seo/jsonLd";
 import { flopCopy } from "@/lib/seo/flopCopy";
 import { FLOP_BOARDS, FLOP_SPOTS, FLOPS_INDEX_PATH, flopPath, type FlopBoardData, type FlopNodeSummary, type FlopPage, type FlopPagesData } from "@/lib/seo/flopPages";
 import { PageChrome } from "@/components/RangePages/PageChrome";
+import { ConceptLinks } from "@/components/RangePages/ConceptLinks";
+import { conceptsForFlop, rangePagesForFlop } from "@/lib/seo/crossLinks";
+import { rangeCopy } from "@/lib/seo/rangeCopy";
+import { spotPath } from "@/lib/seo/spotPages";
 
 const CHIP = "rounded border border-line-strong px-2 py-1 font-mono text-sm text-ink-muted hover:bg-raised hover:text-ink";
 const CELL = "px-2 py-1 text-right font-mono tabular-nums";
@@ -54,6 +58,19 @@ export function FlopSpotPage({ locale, page, data, all }: { locale: Locale; page
           {copy.openInSolver}
         </a>
       </div>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-base font-semibold text-ink">{copy.rangesLinkHeading}</h2>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          {rangePagesForFlop(page.spot).map((range) => (
+            <li key={spotPath(range)}>
+              <Link href={href(spotPath(range))} className="text-accent underline-offset-2 hover:underline">
+                {rangeCopy(locale).spotLink(range)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="flex flex-col gap-2">
         <h2 className="text-base font-semibold text-ink">{copy.rangesHeading}</h2>
@@ -122,12 +139,13 @@ export function FlopSpotPage({ locale, page, data, all }: { locale: Locale; page
           {otherBoards.map((board) => (
             <li key={board.slug}>
               <Link href={href(flopPath({ spot: page.spot, board }))} className={CHIP}>
-                {board.cards.join("")}
+                {copy.boardName({ spot: page.spot, board })}
               </Link>
             </li>
           ))}
         </ul>
       </section>
+      <ConceptLinks heading={copy.conceptsHeading} ids={conceptsForFlop(page)} locale={locale} />
       <p className="text-sm text-ink-muted">{copy.method}</p>
     </PageChrome>
   );

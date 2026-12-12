@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { NOTES } from "@/lib/explain/knowledge/notes";
 import { parseSpotParams } from "./spotPages";
-import { conceptGroups } from "./learnContent";
+import { conceptGroups, conceptsLinkingTo, conceptTitle } from "./learnContent";
 import { parseFlopParams } from "./flopPages";
 import { FLOP_DATA } from "./flopData";
 
@@ -22,5 +22,12 @@ describe("learn page", () => {
       if (kind === "flops") expect(parseFlopParams(FLOP_DATA, { spot: a, board: b }), link.path).not.toBeNull();
       else expect(parseSpotParams({ format, stack: a, spot: b }), link.path).not.toBeNull();
     }
+  });
+
+  it("finds the concepts that use a page as their example, and names them", () => {
+    expect(conceptsLinkingTo("/flops/cash-6max/btn-vs-bb/k72-rainbow")).toEqual(["small-bet", "ip-cbet"]);
+    expect(conceptsLinkingTo("/ranges/nowhere")).toEqual([]);
+    expect(conceptTitle("icm", "ko")).toBe("ICM(독립 칩 모델)");
+    expect(conceptTitle("unknown-note", "en")).toBe("unknown-note");
   });
 });

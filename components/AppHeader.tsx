@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { SITE_NAME } from "@/lib/siteUrl";
 import { useLocalePath, useMessages } from "@/lib/i18n/locale";
+import { SiteNav } from "./SiteNav";
 
 const NAME = "shrink-0 text-xl font-semibold tracking-tight text-ink";
 
@@ -17,7 +18,7 @@ export function AppHeader({ homeLink, onHome, children }: { homeLink?: boolean; 
   const t = useMessages();
   const home = useLocalePath("/");
   return (
-    <header className="flex items-center justify-between gap-2 border-b border-line pb-2">
+    <header className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-line pb-2">
       {homeLink ? (
         <Link href={home} className={NAME} aria-label={`${SITE_NAME} — ${t.header.home}`}>
           {SITE_NAME}
@@ -29,7 +30,11 @@ export function AppHeader({ homeLink, onHome, children }: { homeLink?: boolean; 
       ) : (
         <span className={NAME}>{SITE_NAME}</span>
       )}
-      <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">{children}</div>
+      {/* A row of its own under a phone's header; beside the name from md up. */}
+      <div className="order-last -ml-2 w-full md:order-none md:ml-0 md:w-auto">
+        <SiteNav />
+      </div>
+      <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">{children}</div>
     </header>
   );
 }

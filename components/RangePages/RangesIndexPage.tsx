@@ -56,10 +56,9 @@ export function RangesIndexPage({ locale }: { locale: Locale }) {
                       <td key={stackBb}>
                         <Link
                           href={localePath(locale, spotPath({ format: format.slug, stackBb, seat, kind: "open" }))}
-                          aria-label={`${seat} ${stackBb}bb`}
-                          className="block rounded border border-line-strong px-2 py-1 text-center font-mono tabular-nums text-ink-muted hover:bg-raised hover:text-ink"
+                          className="block whitespace-nowrap rounded border border-line-strong px-2 py-1 text-center font-mono tabular-nums text-ink-muted hover:bg-raised hover:text-ink"
                         >
-                          {stackBb}
+                          {seat} {stackBb}bb
                         </Link>
                       </td>
                     ))}
@@ -77,51 +76,30 @@ export function RangesIndexPage({ locale }: { locale: Locale }) {
   );
 }
 
-/** One stack's defending pages: a defending seat per row, an opener per column. */
+/** One stack's defending pages: a line per defending seat, a link per earlier opener, each named "BB vs BTN". */
 function VsOpenTable({ locale, format, stackBb }: { locale: Locale; format: RangeFormatDef; stackBb: number }) {
   const copy = rangeCopy(locale);
-  const openers = format.seats.filter((o) => format.vsOpen.defenders.some((d) => openersBefore(format, d).includes(o)));
   return (
     <>
       <h3 className="text-sm font-medium text-ink-muted">{copy.index.vsOpenHeading(stackBb)}</h3>
-      <div className="overflow-x-auto">
-        <table className="border-separate border-spacing-1 text-sm">
-          <thead>
-            <tr>
-              <th scope="col" className="px-1 text-left font-medium text-ink-muted">
-                {copy.index.defender} \ {copy.index.opener}
-              </th>
-              {openers.map((opener) => (
-                <th key={opener} scope="col" className="px-1 text-center font-medium text-ink-muted">
-                  {opener}
-                </th>
+      <ul className="flex flex-col gap-1.5">
+        {format.vsOpen.defenders.map((seat) => (
+          <li key={seat}>
+            <ul className="flex flex-wrap gap-1">
+              {openersBefore(format, seat).map((opener) => (
+                <li key={opener}>
+                  <Link
+                    href={localePath(locale, spotPath({ format: format.slug, stackBb, seat, kind: "vs-open", opener }))}
+                    className="block whitespace-nowrap rounded border border-line-strong px-2 py-1 text-center font-mono text-sm text-ink-muted hover:bg-raised hover:text-ink"
+                  >
+                    {seat} vs {opener}
+                  </Link>
+                </li>
               ))}
-            </tr>
-          </thead>
-          <tbody>
-            {format.vsOpen.defenders.map((seat) => (
-              <tr key={seat}>
-                <th scope="row" className="px-1 text-left font-medium text-ink">
-                  {seat}
-                </th>
-                {openers.map((opener) => (
-                  <td key={opener}>
-                    {openersBefore(format, seat).includes(opener) ? (
-                      <Link
-                        href={localePath(locale, spotPath({ format: format.slug, stackBb, seat, kind: "vs-open", opener }))}
-                        aria-label={`${seat} vs ${opener} ${stackBb}bb`}
-                        className="block rounded border border-line-strong px-2 py-1 text-center font-mono text-ink-muted hover:bg-raised hover:text-ink"
-                      >
-                        vs
-                      </Link>
-                    ) : null}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </ul>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
