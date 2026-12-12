@@ -96,4 +96,22 @@ describe("usePreflopSolve", () => {
     expect(result.current.handoff?.liveSeats).toHaveLength(2);
     expect(result.current.handoff?.matchup).toBeNull();
   });
+
+  it("answers synchronously from a matching seed without fetching, and refetches on retry or a different table", async () => {
+    const seed = { table: TABLE, response: response("SB", []) as never };
+    const { result, rerender } = renderHook(
+      ({ table, path, attempt }) => usePreflopSolve(table, path, attempt, seed),
+      { initialProps: { table: TABLE, path: [] as SolveRequest["actionPath"], attempt: 0 } },
+    );
+    expect(result.current.loading).toBe(false);
+    expect(result.current.current?.kind).toBe("success");
+    expect(result.current.responses[""]).toBe(seed.response);
+    expect(solveNode).not.toHaveBeenCalled();
+
+    rerender({ table: TABLE, path: [], attempt: 1 });
+    await waitFor(() => expect(solveNode).toHaveBeenCalledTimes(1));
+
+    rerender({ table: { ...TABLE, effectiveStackBb: 40 }, path: [], attempt: 0 });
+    await waitFor(() => expect(solveNode).toHaveBeenCalledTimes(2));
+  });
 });

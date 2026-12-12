@@ -42,6 +42,11 @@ function withResponses(cache: RangeCache, tableKey: string, responses: SolveResp
   return { tableKey, byPath: { ...byPath, ...Object.fromEntries(responses.map((data) => [actionPathKey(data.actionPath), data])) } };
 }
 
+export interface PreflopSeed {
+  table: SolveTable;
+  response: SolveResponse;
+}
+
 /**
  * The preflop node for `requestPath` at this table, and once the hand
  * resolves, the postflop hand-off built from every decision's response seen
@@ -49,16 +54,24 @@ function withResponses(cache: RangeCache, tableKey: string, responses: SolveResp
  * last decision. Only a table change invalidates those; undo/replay just
  * looks up a different path. Ranges a quick action skipped over are fetched
  * on their own. Bumping `attempt` sends the same requests again. `responses`
- * are those seen at this table, keyed by actionPathKey.
+ * are those seen at this table, keyed by actionPathKey. When `seed` matches
+ * the initial request (`attempt === 0`), it answers synchronously without a
+ * round trip.
  */
-export function usePreflopSolve(table: SolveTable, requestPath: RequestPath, attempt: number) {
+export function usePreflopSolve(table: SolveTable, requestPath: RequestPath, attempt: number, seed?: PreflopSeed) {
   const tableKey = JSON.stringify(table);
   const requestKey = JSON.stringify({ table, requestPath, attempt });
+  const seedTableKey = seed ? JSON.stringify(seed.table) : null;
+  const seedRequestKey =
+    seed && seed.response.actionPath.length === 0 ? JSON.stringify({ table: seed.table, requestPath: [], attempt: 0 }) : null;
+  const isSeeded = seed !== undefined && seedRequestKey === requestKey;
+
   const [result, setResult] = useState<(PreflopResult & { key: string }) | null>(null);
   const [ranges, setRanges] = useState<RangeCache>({ tableKey, byPath: {} });
   const [failedRangesKey, setFailedRangesKey] = useState<string | null>(null);
 
   useEffect(() => {
+    if (isSeeded) return;
     const request = JSON.parse(requestKey) as { table: SolveTable; requestPath: RequestPath };
     const requestTableKey = JSON.stringify(request.table);
     const controller = new AbortController();
@@ -90,11 +103,18 @@ export function usePreflopSolve(table: SolveTable, requestPath: RequestPath, att
       });
 
     return () => controller.abort();
-  }, [requestKey]);
+  }, [requestKey, isSeeded]);
 
-  const loading = result === null || result.key !== requestKey;
-  const current: PreflopResult | null = !loading && result ? result : null;
-  const rangeByPathKey = ranges.tableKey === tableKey ? ranges.byPath : {};
+  const activeResult: (PreflopResult & { key: string }) | null =
+    isSeeded && seed ? { key: requestKey, kind: "success", data: seed.response } : result && result.key === requestKey ? result : null;
+  const loading = activeResult === null;
+  const current: PreflopResult | null = activeResult;
+  const baseRanges = ranges.tableKey === tableKey ? ranges.byPath : {};
+  const seedPathKey = seed ? actionPathKey(seed.response.actionPath) : null;
+  const rangeByPathKey =
+    seed && seedTableKey === tableKey && seedPathKey !== null && !(seedPathKey in baseRanges)
+      ? { [seedPathKey]: seed.response, ...baseRanges }
+      : baseRanges;
   const handoff: PostflopHandoff | null =
     current?.kind === "resolved"
       ? resolvePostflopHandoff(current.actionPath, current.committed, table.effectiveStackBb, rangeByPathKey)
