@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AboutLink, AppHeader } from "@/components/AppHeader";
 import { FirstVisitHint } from "@/components/FirstVisitHint";
 import { ShareButton } from "@/components/ShareButton";
@@ -12,7 +12,7 @@ import { ActionSummaryTiles } from "@/components/ActionSummaryTiles";
 import { SourceBadge } from "@/components/SourceBadge";
 import { RangeGrid } from "@/components/RangeGrid/RangeGrid";
 import { GridSkeleton } from "@/components/RangeGrid/GridSkeleton";
-import { usePreflopSolve } from "@/lib/apiClient/usePreflopSolve";
+import { usePreflopSolve, type PreflopSeed, type SolveTable } from "@/lib/apiClient/usePreflopSolve";
 import type { GameFormat } from "@/lib/solveEngine/gameFormat";
 import { buildFoldPrefixPath } from "@/lib/solveEngine/preview";
 import { replayActionPath } from "@/lib/solveEngine/replay";
@@ -22,19 +22,36 @@ import { SEAT_ORDER } from "@/lib/actionTree/seatOrder";
 import { PostflopPanel } from "@/components/PostflopBoard/PostflopPanel";
 import { HandResolvedNotice } from "@/components/HandResolvedNotice";
 import { useMessages } from "@/lib/i18n/locale";
-import { EMPTY_LINE, encodeSpot, withSpot, type PostflopLine, type PreflopStep, type Spot } from "@/lib/share/spotLink";
+import { DEFAULT_SETTINGS, EMPTY_LINE, encodeSpot, withSpot, type PostflopLine, type PreflopStep, type Spot } from "@/lib/share/spotLink";
 import { initialSpot, storeSettings } from "@/lib/share/storedSettings";
 import type { ActionType, Position } from "@/types/rangeData";
+import type { SolveResponse } from "@/types/solveApi";
 
 const PAGE = "mx-auto flex min-h-dvh w-full max-w-6xl flex-col gap-2 px-2 py-2 sm:px-4 lg:h-dvh lg:min-h-0 lg:overflow-hidden lg:px-6 lg:py-3";
 const neverChanges = () => () => {};
+const noop = () => {};
+
+const DEFAULT_SOLVE_TABLE: SolveTable = {
+  effectiveStackBb: DEFAULT_SETTINGS.stackBb,
+  format: DEFAULT_SETTINGS.format.id,
+  rake: DEFAULT_SETTINGS.rake.structure.id,
+  noFlopNoDrop: DEFAULT_SETTINGS.rake.noFlopNoDrop,
+  icm: DEFAULT_SETTINGS.format.allowsIcm ? DEFAULT_SETTINGS.icm.id : CHIP_EV.id,
+};
+
+interface SolverHomeProps {
+  /** Pre-solved default opening range from the server so / and /ko render the real chart in SSR HTML. */
+  defaultResponse?: SolveResponse;
+}
 
 /**
  * Where a visit starts depends on the address and on what this browser
- * remembers, neither of which the server knows: it renders the page's outline,
- * as does the first client render, and the solver opens once both are read.
+ * remembers, neither of which the server knows: it renders the default table
+ * with the server's pre-solved opening chart (or a skeleton when none is
+ * passed), matches that during hydration, and switches to the live solver
+ * once the address and storage are read.
  */
-export function SolverHome() {
+export function SolverHome({ defaultResponse }: SolverHomeProps = {}) {
   const read = useRef<Spot | null>(null);
   const initial = useSyncExternalStore(
     neverChanges,
@@ -43,6 +60,7 @@ export function SolverHome() {
   );
 
   if (!initial) {
+    if (defaultResponse) return <DefaultSolverPreview response={defaultResponse} />;
     return (
       <div className={PAGE}>
         <AppHeader>
@@ -52,10 +70,54 @@ export function SolverHome() {
       </div>
     );
   }
-  return <SolverApp initial={initial} />;
+  return <SolverApp initial={initial} defaultResponse={defaultResponse} />;
 }
 
-function SolverApp({ initial }: { initial: Spot }) {
+/** Server-rendered opening view for the default table; replaced seamlessly on client mount. */
+function DefaultSolverPreview({ response }: { response: SolveResponse }) {
+  const t = useMessages();
+  const { stackBb, format, rake, icm } = DEFAULT_SETTINGS;
+  return (
+    <div className={PAGE}>
+      <AppHeader>
+        <ShareButton />
+        <AboutLink />
+        <LanguageToggle />
+        <SettingsButton format={format} rake={rake.structure} icm={icm} stackBb={stackBb} onClick={noop} />
+      </AppHeader>
+
+      <FirstVisitHint staticPreview />
+
+      <SeatActionBar
+        stackBb={stackBb}
+        format={format}
+        actionPath={response.actionPath}
+        activeSeat={response.heroPosition}
+        availableActions={response.availableActions}
+        loading={false}
+        onAction={noop}
+        onRevisit={noop}
+        onQuickAction={noop}
+      />
+
+      <section className="flex flex-col gap-2 lg:min-h-0 lg:flex-1 lg:overflow-hidden">
+        <div className="flex items-center justify-between gap-3">
+          <SourceBadge source={response.source} icm={response.icm} />
+          <span className="font-mono text-xs tabular-nums text-ink-muted">
+            {t.preflop.pot(response.potBb.toFixed(1))}
+            {response.availableActions.call && t.preflop.toCall(response.availableActions.call.amountBb.toFixed(1))}
+          </span>
+        </div>
+        <ActionSummaryTiles hands={response.hands} />
+        <div className="lg:min-h-0 lg:flex-1">
+          <RangeGrid scenario={response} />
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function SolverApp({ initial, defaultResponse }: { initial: Spot; defaultResponse?: SolveResponse }) {
   const t = useMessages();
   const [stackBb, setStackBb] = useState(initial.settings.stackBb);
   const [format, setFormat] = useState<GameFormat>(initial.settings.format);
@@ -69,14 +131,18 @@ function SolverApp({ initial }: { initial: Spot }) {
   const [postflopLine, setPostflopLine] = useState<PostflopLine>(initial.postflop);
   const [streetBarSlot, setStreetBarSlot] = useState<HTMLDivElement | null>(null);
 
-  const table = {
+  const table: SolveTable = {
     effectiveStackBb: stackBb,
     format: format.id,
     rake: rake.structure.id,
     noFlopNoDrop: rake.noFlopNoDrop,
     icm: format.allowsIcm ? icm.id : CHIP_EV.id,
   };
-  const { loading, current, handoff, rangeLoadFailed, responses } = usePreflopSolve(table, requestPath, attempt);
+  const seed = useMemo<PreflopSeed | undefined>(
+    () => (defaultResponse ? { table: DEFAULT_SOLVE_TABLE, response: defaultResponse } : undefined),
+    [defaultResponse],
+  );
+  const { loading, current, handoff, rangeLoadFailed, responses } = usePreflopSolve(table, requestPath, attempt, seed);
 
   // The address always describes the spot on screen, so copying it shares the spot.
   const spotQuery = encodeSpot({ settings: { stackBb, format, rake, icm }, path: requestPath, postflop: postflopLine });
@@ -113,6 +179,17 @@ function SolverApp({ initial }: { initial: Spot }) {
   function handleStartOver() {
     setSettingsOpen(false);
     handleNewHand();
+  }
+
+  /** Opens a starter spot without overwriting the user's remembered table settings. */
+  function handleSelectSpot(spot: Spot) {
+    setSettingsOpen(false);
+    setStackBb(spot.settings.stackBb);
+    setFormat(spot.settings.format);
+    setRake(spot.settings.rake);
+    setIcm(spot.settings.icm);
+    setRequestPath(spot.path);
+    setPostflopLine(spot.postflop);
   }
 
   function handleAction(action: ActionType) {
@@ -159,6 +236,8 @@ function SolverApp({ initial }: { initial: Spot }) {
         <SettingsDialog format={format} rake={rake} icm={icm} stackBb={stackBb} onApply={handleSettingsApply} onClose={() => setSettingsOpen(false)} />
       )}
 
+      {requestPath.length === 0 && <FirstVisitHint onSelectSpot={handleSelectSpot} activeQuery={spotQuery} />}
+
       <SeatActionBar
         stackBb={stackBb}
         format={format}
@@ -177,8 +256,6 @@ function SolverApp({ initial }: { initial: Spot }) {
           />
         }
       />
-
-      {requestPath.length === 0 && <FirstVisitHint />}
 
       {current?.kind === "error" && (
         <div role="alert" className="flex flex-wrap items-center gap-3">

@@ -5,11 +5,16 @@ import Home, { metadata } from "./page";
 import KoreanHome, { metadata as koMetadata } from "../(ko)/ko/page";
 
 describe("home page on the server", () => {
-  it("puts the heading and the introduction in the HTML, below the solver's outline", () => {
+  it("puts the opening range chart, value proposition, starter links, and intro in the HTML", () => {
     const html = renderToString(<Home />);
     expect(html).toMatch(/<h1[^>]*>Free GTO poker solver: preflop ranges, ICM and postflop<\/h1>/);
     expect(html).toContain("push/fold Nash ranges");
     expect(html).toContain('href="/about"');
+    expect(html).toContain("Free GTO solver");
+    expect(html).toContain("f=cash-6&amp;p=fffrfc&amp;b=Ks7d2c");
+    expect(html).toContain("AA");
+    expect(html).toContain("UTG");
+    expect(html).not.toContain("Loading…");
     expect(html.indexOf("<header")).toBeLessThan(html.indexOf("<h1"));
   });
 
@@ -21,6 +26,10 @@ describe("home page on the server", () => {
     );
     expect(html).toMatch(/<h1[^>]*>무료 GTO 포커 솔버/);
     expect(html).toContain('href="/ko/about"');
+    expect(html).toContain("무료 GTO 솔버");
+    expect(html).toContain('href="/ko?f=cash-6&amp;p=fffrfc&amp;b=Ks7d2c"');
+    expect(html).toContain("AA");
+    expect(html).not.toContain("불러오는 중…");
   });
 
   it("names its twin in the other language", () => {
