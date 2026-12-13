@@ -39,10 +39,14 @@ export function BoardPicker({ count, excludedCards = [], title, confirmLabel, on
         ))}
       </div>
 
-      {/* One row per suit (suit-outer, rank-inner) so same-suit cards line up, unlike an alphabetical rank-major list. */}
-      <div className="grid gap-px sm:gap-1 lg:max-w-[480px]" style={{ gridTemplateColumns: "repeat(13, minmax(0, 1fr))" }}>
-        {SUITS.flatMap((suit) =>
-          RANKS.map((rank) => {
+      {/*
+        One row per suit (suit-outer, rank-inner) so same-suit cards line up, unlike an alphabetical rank-major list.
+        Thirteen across leaves a phone's cards about 26px wide, too small to tap, so below sm each suit takes two
+        rows of seven (A–8, then 7–2 and a blank), which keeps the cards at 44px or wider.
+      */}
+      <div data-testid="board-picker-grid" className="grid grid-cols-7 gap-1 sm:grid-cols-13 lg:max-w-[480px]">
+        {SUITS.flatMap((suit) => [
+          ...RANKS.map((rank) => {
             const card = `${rank}${suit}`;
             const isExcluded = excluded.has(card);
             const isSelected = selected.includes(card);
@@ -61,7 +65,8 @@ export function BoardPicker({ count, excludedCards = [], title, confirmLabel, on
               </button>
             );
           }),
-        )}
+          <span key={`${suit}-gap`} aria-hidden className="sm:hidden" />,
+        ])}
       </div>
 
       <button

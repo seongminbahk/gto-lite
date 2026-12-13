@@ -10,8 +10,12 @@ const SUIT_COLORS: Record<string, string> = {
 const SIZE_CLASSES = {
   sm: "h-9 w-7 text-xs gap-0",
   md: "h-11 w-9 text-sm gap-0.5",
-  /** `sm` on a desktop; on a small screen it fills its grid cell, so all 13 ranks fit the width. */
-  fluid: "h-9 w-7 text-xs gap-0 max-lg:aspect-[7/9] max-lg:h-auto max-lg:w-full",
+  /**
+   * `sm` on a desktop; on a smaller screen it fills its grid cell, so all 13 ranks fit the width. On a phone the
+   * picker's cells are seven across, so there it's square with larger type, a 44px-plus tap target without the
+   * height a card shape would take.
+   */
+  fluid: "h-9 w-7 text-xs gap-0 max-lg:aspect-[7/9] max-lg:h-auto max-lg:w-full max-sm:aspect-square max-sm:text-base",
 } as const;
 
 interface CardChipProps {

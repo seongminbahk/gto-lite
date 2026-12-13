@@ -65,4 +65,16 @@ describe("BoardPicker", () => {
     expect(previewSlots()).toHaveLength(1);
     expect(previewSlots()[0]).toHaveAttribute("data-card", "Kd");
   });
+  it("lays the deck out seven across on a phone, each suit on its own pair of rows, and thirteen across from sm up", () => {
+    render(<BoardPicker count={3} title="Pick the 3 flop cards" confirmLabel="Solve flop" onConfirm={() => {}} />);
+    const grid = screen.getByTestId("board-picker-grid");
+    expect(grid).toHaveClass("grid-cols-7", "sm:grid-cols-13");
+    // 13 cards and one phone-only blank per suit, so each suit starts a new row of seven.
+    const cells = Array.from(grid.children);
+    expect(cells).toHaveLength(56);
+    expect(cells.map((c, i) => (i % 14 === 13 ? c.getAttribute("aria-hidden") : c.getAttribute("aria-label"))).filter((_, i) => i % 7 === 0)).toEqual([
+      "As", "7s", "Ah", "7h", "Ad", "7d", "Ac", "7c",
+    ]);
+    expect(cells.filter((c) => c.tagName === "SPAN").every((c) => c.classList.contains("sm:hidden"))).toBe(true);
+  });
 });
