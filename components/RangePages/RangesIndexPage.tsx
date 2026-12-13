@@ -7,7 +7,8 @@ import { openersBefore, RANGE_FORMATS, spotPath, type RangeFormatDef } from "@/l
 import { LEARN_COPY, LEARN_PATH } from "@/lib/seo/learnContent";
 import { flopCopy } from "@/lib/seo/flopCopy";
 import { FLOPS_INDEX_PATH } from "@/lib/seo/flopPages";
-import { PageChrome } from "./PageChrome";
+import { Chip } from "@/components/ui/Chip";
+import { PAGE_HEADING, PageChrome } from "./PageChrome";
 
 /** Every range page, by format: a seat per row, a stack per column. */
 export function RangesIndexPage({ locale }: { locale: Locale }) {
@@ -15,7 +16,7 @@ export function RangesIndexPage({ locale }: { locale: Locale }) {
   return (
     <PageChrome>
       <div className="flex flex-col gap-3">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">{copy.index.heading}</h1>
+        <h1 className={PAGE_HEADING}>{copy.index.heading}</h1>
         {copy.index.intro.map((line) => (
           <p key={line} className="text-base text-ink-muted">
             {line}
@@ -54,12 +55,9 @@ export function RangesIndexPage({ locale }: { locale: Locale }) {
                     </th>
                     {format.stacks.map((stackBb) => (
                       <td key={stackBb}>
-                        <Link
-                          href={localePath(locale, spotPath({ format: format.slug, stackBb, seat, kind: "open" }))}
-                          className="block whitespace-nowrap rounded border border-line-strong px-2 py-1 text-center font-mono tabular-nums text-ink-muted hover:bg-raised hover:text-ink"
-                        >
+                        <Chip href={localePath(locale, spotPath({ format: format.slug, stackBb, seat, kind: "open" }))} size="sm" className="w-full justify-center whitespace-nowrap">
                           {seat} {stackBb}bb
-                        </Link>
+                        </Chip>
                       </td>
                     ))}
                   </tr>
@@ -88,12 +86,9 @@ function VsOpenTable({ locale, format, stackBb }: { locale: Locale; format: Rang
             <ul className="flex flex-wrap gap-1">
               {openersBefore(format, seat).map((opener) => (
                 <li key={opener}>
-                  <Link
-                    href={localePath(locale, spotPath({ format: format.slug, stackBb, seat, kind: "vs-open", opener }))}
-                    className="block whitespace-nowrap rounded border border-line-strong px-2 py-1 text-center font-mono text-sm text-ink-muted hover:bg-raised hover:text-ink"
-                  >
+                  <Chip href={localePath(locale, spotPath({ format: format.slug, stackBb, seat, kind: "vs-open", opener }))} size="sm">
                     {seat} vs {opener}
-                  </Link>
+                  </Chip>
                 </li>
               ))}
             </ul>

@@ -3,7 +3,8 @@ import type { Locale } from "@/lib/i18n/messages";
 import { localePath } from "@/lib/i18n/paths";
 import { definedTermSetJsonLd, serializeJsonLd } from "@/lib/seo/jsonLd";
 import { conceptGroups, LEARN_COPY, LEARN_PATH } from "@/lib/seo/learnContent";
-import { PageChrome } from "@/components/RangePages/PageChrome";
+import { PAGE_HEADING, PageChrome } from "@/components/RangePages/PageChrome";
+import { Chip } from "@/components/ui/Chip";
 
 /** The concept notes as one glossary page, grouped by topic, each concept anchored by its id. */
 export function LearnPage({ locale }: { locale: Locale }) {
@@ -17,7 +18,7 @@ export function LearnPage({ locale }: { locale: Locale }) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(definedTermSetJsonLd(copy.heading, localePath(locale, LEARN_PATH), terms)) }}
       />
       <div className="flex flex-col gap-3">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">{copy.heading}</h1>
+        <h1 className={PAGE_HEADING}>{copy.heading}</h1>
         <p className="text-base text-ink-muted">{copy.intro}</p>
       </div>
       <nav aria-label={copy.contents} className="flex flex-col gap-2">
@@ -25,9 +26,7 @@ export function LearnPage({ locale }: { locale: Locale }) {
         <ul className="flex flex-wrap gap-2">
           {groups.flatMap((g) => g.concepts).map((c) => (
             <li key={c.id}>
-              <a href={`#${c.id}`} className="rounded border border-line-strong px-2 py-1 text-sm text-ink-muted hover:bg-raised hover:text-ink">
-                {c.title[locale]}
-              </a>
+              <Chip href={`#${c.id}`}>{c.title[locale]}</Chip>
             </li>
           ))}
         </ul>

@@ -10,14 +10,14 @@ import { encodeSpot } from "@/lib/share/spotLink";
 import { breadcrumbJsonLd, faqJsonLd, serializeJsonLd } from "@/lib/seo/jsonLd";
 import { flopCopy } from "@/lib/seo/flopCopy";
 import { FLOP_BOARDS, FLOP_SPOTS, FLOPS_INDEX_PATH, flopPath, type FlopBoardData, type FlopNodeSummary, type FlopPage, type FlopPagesData } from "@/lib/seo/flopPages";
-import { PageChrome } from "@/components/RangePages/PageChrome";
+import { PAGE_HEADING, PageBreadcrumb, PageChrome } from "@/components/RangePages/PageChrome";
 import { ConceptLinks } from "@/components/RangePages/ConceptLinks";
+import { Chip } from "@/components/ui/Chip";
 import { conceptsForFlop, rangePagesForFlop } from "@/lib/seo/crossLinks";
 import { rangeCopy } from "@/lib/seo/rangeCopy";
 import { spotPath } from "@/lib/seo/spotPages";
 
-const CHIP = "rounded border border-line-strong px-2 py-1 font-mono text-sm text-ink-muted hover:bg-raised hover:text-ink";
-const CELL = "px-2 py-1 text-right font-mono tabular-nums";
+const CELL = "px-2 py-1 text-right tabular-nums";
 
 /** One flop in one pot: the solver's strategy at the first three decisions, by hand strength. */
 export function FlopSpotPage({ locale, page, data, all }: { locale: Locale; page: FlopPage; data: FlopBoardData; all: FlopPagesData }) {
@@ -40,15 +40,9 @@ export function FlopSpotPage({ locale, page, data, all }: { locale: Locale; page
     <PageChrome>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(crumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd(faq)) }} />
-      <nav className="text-sm text-ink-muted">
-        <Link href={href(FLOPS_INDEX_PATH)} className="hover:text-ink hover:underline">
-          {copy.allFlops}
-        </Link>
-        {" / "}
-        {copy.potName(page)}
-      </nav>
+      <PageBreadcrumb backHref={href(FLOPS_INDEX_PATH)} backLabel={copy.allFlops} current={copy.potName(page)} />
       <div className="flex flex-col gap-3">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">{copy.heading(page)}</h1>
+        <h1 className={PAGE_HEADING}>{copy.heading(page)}</h1>
         {copy.summary(page, data).map((line) => (
           <p key={line} className="text-base text-ink-muted">
             {line}
@@ -125,9 +119,7 @@ export function FlopSpotPage({ locale, page, data, all }: { locale: Locale; page
           <ul className="flex flex-wrap gap-2">
             {otherSpots.map((spot) => (
               <li key={spot.slug}>
-                <Link href={href(flopPath({ spot, board: page.board }))} className={CHIP}>
-                  {copy.potName({ spot, board: page.board })}
-                </Link>
+                <Chip href={href(flopPath({ spot, board: page.board }))}>{copy.potName({ spot, board: page.board })}</Chip>
               </li>
             ))}
           </ul>
@@ -138,9 +130,7 @@ export function FlopSpotPage({ locale, page, data, all }: { locale: Locale; page
         <ul className="flex flex-wrap gap-2">
           {otherBoards.map((board) => (
             <li key={board.slug}>
-              <Link href={href(flopPath({ spot: page.spot, board }))} className={CHIP}>
-                {copy.boardName({ spot: page.spot, board })}
-              </Link>
+              <Chip href={href(flopPath({ spot: page.spot, board }))}>{copy.boardName({ spot: page.spot, board })}</Chip>
             </li>
           ))}
         </ul>

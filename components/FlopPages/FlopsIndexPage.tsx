@@ -1,9 +1,9 @@
-import Link from "next/link";
 import type { Locale } from "@/lib/i18n/messages";
 import { localePath } from "@/lib/i18n/paths";
 import { flopCopy } from "@/lib/seo/flopCopy";
 import { FLOP_BOARDS, FLOP_SPOTS, flopPath, type FlopPagesData } from "@/lib/seo/flopPages";
-import { PageChrome } from "@/components/RangePages/PageChrome";
+import { PAGE_HEADING, PageChrome } from "@/components/RangePages/PageChrome";
+import { Chip } from "@/components/ui/Chip";
 
 /** Every flop page, by pot. */
 export function FlopsIndexPage({ locale, data }: { locale: Locale; data: FlopPagesData }) {
@@ -11,7 +11,7 @@ export function FlopsIndexPage({ locale, data }: { locale: Locale; data: FlopPag
   return (
     <PageChrome>
       <div className="flex flex-col gap-3">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">{copy.index.heading}</h1>
+        <h1 className={PAGE_HEADING}>{copy.index.heading}</h1>
         {copy.index.intro.map((line) => (
           <p key={line} className="text-base text-ink-muted">
             {line}
@@ -27,12 +27,7 @@ export function FlopsIndexPage({ locale, data }: { locale: Locale; data: FlopPag
             <ul className="flex flex-wrap gap-2">
               {boards.map((board) => (
                 <li key={board.slug}>
-                  <Link
-                    href={localePath(locale, flopPath({ spot, board }))}
-                    className="rounded border border-line-strong px-2 py-1 font-mono text-sm text-ink-muted hover:bg-raised hover:text-ink"
-                  >
-                    {copy.boardName({ spot, board })}
-                  </Link>
+                  <Chip href={localePath(locale, flopPath({ spot, board }))}>{copy.boardName({ spot, board })}</Chip>
                 </li>
               ))}
             </ul>

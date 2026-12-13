@@ -13,12 +13,12 @@ import { conceptsForRange, flopPagesForRange } from "@/lib/seo/crossLinks";
 import { flopCopy } from "@/lib/seo/flopCopy";
 import { FLOP_DATA } from "@/lib/seo/flopData";
 import { FLOPS_INDEX_PATH, flopPath, FLOP_SPOTS } from "@/lib/seo/flopPages";
+import { Chip } from "@/components/ui/Chip";
 import { ConceptLinks } from "./ConceptLinks";
-import { PageChrome } from "./PageChrome";
+import { PAGE_HEADING, PageBreadcrumb, PageChrome } from "./PageChrome";
 import { StaticRangeChart } from "./StaticRangeChart";
 
 const ACTIONS = ["raise", "call", "allin"] as const;
-const CHIP = "rounded border border-line-strong px-2 py-1 font-mono text-sm tabular-nums text-ink-muted hover:bg-raised hover:text-ink";
 
 /** One preflop spot as a page of its own: the chart, the range as text, and a way into the solver at that spot. */
 export function RangeSpotPage({
@@ -51,16 +51,10 @@ export function RangeSpotPage({
     <PageChrome>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(crumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd(faq)) }} />
-      <nav className="text-sm text-ink-muted">
-        <Link href={href(RANGES_INDEX_PATH)} className="hover:text-ink hover:underline">
-          {copy.allCharts}
-        </Link>
-        {" / "}
-        {copy.formatShort[page.format]}
-      </nav>
+      <PageBreadcrumb backHref={href(RANGES_INDEX_PATH)} backLabel={copy.allCharts} current={copy.formatShort[page.format]} />
 
       <div className="flex flex-col gap-3">
-        <h1 className="text-xl font-semibold tracking-tight text-ink">{copy.heading(page, stats)}</h1>
+        <h1 className={PAGE_HEADING}>{copy.heading(page, stats)}</h1>
         {copy.summary(page, stats, { source: solved.source, openToBb: solved.openToBb }).map((line) => (
           <p key={line} className="text-base text-ink-muted">
             {line}
@@ -109,8 +103,10 @@ export function RangeSpotPage({
           <p className="text-sm text-ink-muted">{copy.mixedHint}</p>
           <ul className="flex flex-wrap gap-2">
             {mixed.map((m) => (
-              <li key={m.hand} className="rounded border border-line px-2 py-1 font-mono text-sm tabular-nums text-ink">
-                {m.hand} {formatPercent(m.played)}
+              <li key={m.hand}>
+                <Chip>
+                  {m.hand} {formatPercent(m.played)}
+                </Chip>
               </li>
             ))}
           </ul>
@@ -146,9 +142,7 @@ function SpotLinks({ heading, pages, label, href }: { heading: string; pages: Sp
       <ul className="flex flex-wrap gap-2">
         {pages.map((p) => (
           <li key={spotPath(p)}>
-            <Link href={href(spotPath(p))} className={CHIP}>
-              {label(p)}
-            </Link>
+            <Chip href={href(spotPath(p))}>{label(p)}</Chip>
           </li>
         ))}
       </ul>
@@ -174,9 +168,7 @@ function FlopLinks({ locale, page }: { locale: Locale; page: SpotPage }) {
             <ul className="flex flex-wrap gap-2">
               {boards.map((p) => (
                 <li key={p.board.slug}>
-                  <Link href={href(flopPath(p))} className={CHIP}>
-                    {copy.boardName(p)}
-                  </Link>
+                  <Chip href={href(flopPath(p))}>{copy.boardName(p)}</Chip>
                 </li>
               ))}
             </ul>
