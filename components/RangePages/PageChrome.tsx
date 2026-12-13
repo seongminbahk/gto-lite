@@ -10,9 +10,6 @@ import { useForcedLocale } from "@/lib/i18n/locale";
 import { MESSAGES } from "@/lib/i18n/messages";
 import { featuredLinks } from "@/lib/seo/featuredLinks";
 
-/** Shared page title typography across reading pages (/ranges, /flops, /learn). */
-export const PAGE_HEADING = "text-2xl font-bold tracking-tight text-ink";
-
 /** Compact breadcrumb row above the page heading. */
 export function PageBreadcrumb({ backHref, backLabel, current }: { backHref: string; backLabel: string; current: string }) {
   return (

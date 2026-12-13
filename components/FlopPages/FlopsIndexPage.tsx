@@ -2,7 +2,8 @@ import type { Locale } from "@/lib/i18n/messages";
 import { localePath } from "@/lib/i18n/paths";
 import { flopCopy } from "@/lib/seo/flopCopy";
 import { FLOP_BOARDS, FLOP_SPOTS, flopPath, type FlopPagesData } from "@/lib/seo/flopPages";
-import { PAGE_HEADING, PageChrome } from "@/components/RangePages/PageChrome";
+import { PageChrome } from "@/components/RangePages/PageChrome";
+import { PAGE_HEADING } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 
 /** Every flop page, by pot. */

@@ -29,6 +29,13 @@ export interface FlopCopy {
   openInSolver: string;
   faqHeading: string;
   faq: (page: FlopPage, d: FlopBoardData) => FaqItem[];
+  summaryHeading: string;
+  seeAll: string;
+  statCheck: (seat: string) => string;
+  statBet: (seat: string) => string;
+  statDefense: (seat: string) => string;
+  statFold: string;
+  statStrongPlus: string;
   allFlops: string;
   /** Over the links to the preflop ranges that lead to this pot. */
   rangesLinkHeading: string;
@@ -108,6 +115,13 @@ const en: FlopCopy = {
     return items;
   },
   allFlops: "All flop strategies",
+  summaryHeading: "Summary",
+  seeAll: "See all",
+  statCheck: (seat) => `${seat} check`,
+  statBet: (seat) => `${seat} bet`,
+  statDefense: (seat) => `${seat} defense`,
+  statFold: "Fold",
+  statStrongPlus: "Strong+ hands",
   rangesLinkHeading: "Preflop ranges into this pot",
   conceptsHeading: "Concepts behind this flop",
   index: {
@@ -179,6 +193,13 @@ const ko: FlopCopy = {
     return items;
   },
   allFlops: "플랍 전략 전체",
+  summaryHeading: "요약",
+  seeAll: "전체 보기",
+  statCheck: (seat) => `${seat} 체크`,
+  statBet: (seat) => `${seat} 벳`,
+  statDefense: (seat) => `${seat} 디펜스`,
+  statFold: "폴드",
+  statStrongPlus: "강한 핸드 이상",
   rangesLinkHeading: "이 팟으로 오는 프리플랍 레인지",
   conceptsHeading: "이 플랍과 관련된 개념",
   index: {

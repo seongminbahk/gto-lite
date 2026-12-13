@@ -14,12 +14,12 @@ import { flopCopy } from "@/lib/seo/flopCopy";
 import { FLOP_DATA } from "@/lib/seo/flopData";
 import { FLOPS_INDEX_PATH, flopPath, FLOP_SPOTS } from "@/lib/seo/flopPages";
 import { ACTION_COLORS } from "@/components/RangeGrid/colorLegend";
-import { Card, DisclosureCard } from "@/components/ui/Card";
+import { Card, DisclosureCard, PAGE_HEADING } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 import { StatTile } from "@/components/ui/StatTile";
 import { BUTTON_MD, BUTTON_PRIMARY, TEXT_LINK } from "@/lib/ui/buttons";
 import { ConceptLinks } from "./ConceptLinks";
-import { PAGE_HEADING, PageBreadcrumb, PageChrome } from "./PageChrome";
+import { PageBreadcrumb, PageChrome } from "./PageChrome";
 import { StaticRangeChart } from "./StaticRangeChart";
 
 const ACTIONS = ["raise", "call", "allin"] as const;

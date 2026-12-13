@@ -7,8 +7,9 @@ import { openersBefore, RANGE_FORMATS, spotPath, type RangeFormatDef } from "@/l
 import { LEARN_COPY, LEARN_PATH } from "@/lib/seo/learnContent";
 import { flopCopy } from "@/lib/seo/flopCopy";
 import { FLOPS_INDEX_PATH } from "@/lib/seo/flopPages";
+import { PAGE_HEADING } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
-import { PAGE_HEADING, PageChrome } from "./PageChrome";
+import { PageChrome } from "./PageChrome";
 
 /** Every range page, by format: a seat per row, a stack per column. */
 export function RangesIndexPage({ locale }: { locale: Locale }) {

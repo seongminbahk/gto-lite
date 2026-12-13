@@ -3,7 +3,8 @@ import type { Locale } from "@/lib/i18n/messages";
 import { localePath } from "@/lib/i18n/paths";
 import { definedTermSetJsonLd, serializeJsonLd } from "@/lib/seo/jsonLd";
 import { conceptGroups, LEARN_COPY, LEARN_PATH } from "@/lib/seo/learnContent";
-import { PAGE_HEADING, PageChrome } from "@/components/RangePages/PageChrome";
+import { PageChrome } from "@/components/RangePages/PageChrome";
+import { PAGE_HEADING } from "@/components/ui/Card";
 import { Chip } from "@/components/ui/Chip";
 
 /** The concept notes as one glossary page, grouped by topic, each concept anchored by its id. */

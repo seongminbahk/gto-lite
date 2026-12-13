@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 
+/** Shared page title typography across reading pages (/ranges, /flops, /learn). */
+export const PAGE_HEADING = "text-2xl font-bold tracking-tight text-ink";
+
 interface CardProps {
   as?: "section" | "div" | "article";
   id?: string;
