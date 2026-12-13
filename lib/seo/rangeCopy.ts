@@ -67,6 +67,13 @@ export interface RangeCopy {
     title: string;
     heading: string;
     description: string;
+    lead: string;
+    aboutHeading: string;
+    formatLabel: string;
+    stackLabel: string;
+    openAction: string;
+    pushAction: string;
+    continueAction: string;
     intro: string[];
     seat: string;
     openHeading: string;
@@ -225,6 +232,13 @@ const en: RangeCopy = {
     heading: "Preflop range charts",
     description:
       "Free preflop charts for every seat: 8-handed tournament open and push/fold ranges from 10 to 100bb, the same on the bubble and at the final table under ICM, 6-max cash opening ranges at 100bb with rake, and how each seat defends against an open.",
+    lead: "Pick a game format and stack depth to browse every seat's opening and defense range.",
+    aboutHeading: "About these charts",
+    formatLabel: "Game format",
+    stackLabel: "Stack depth",
+    openAction: "Open",
+    pushAction: "All-in",
+    continueAction: "Continue",
     intro: [
       "Each chart is the range a seat plays when everyone folds to it, or when one earlier seat has opened, the same one the solver shows for that spot. Pick a format, a stack and a seat.",
       "From 14bb down, the ranges are push/fold Nash solves; deeper, they are estimated from charts tuned to solver output.",
@@ -361,6 +375,13 @@ const ko: RangeCopy = {
     heading: "홀덤 프리플랍 레인지 차트",
     description:
       "모든 자리의 무료 프리플랍 차트: 10~100bb 8인 토너먼트 오픈·푸시/폴드 레인지, ICM 버블·파이널 테이블 레인지, 레이크가 있는 100bb 6맥스 캐시 오픈 레인지, 그리고 오픈에 대한 각 자리의 대응.",
+    lead: "형식과 스택을 고르면 자리별 오픈·방어 레인지를 바로 볼 수 있습니다.",
+    aboutHeading: "이 차트에 대해",
+    formatLabel: "게임 형식",
+    stackLabel: "스택",
+    openAction: "오픈",
+    pushAction: "올인",
+    continueAction: "계속",
     intro: [
       "각 차트는 그 자리까지 모두 폴드했을 때, 또는 앞자리 한 명이 오픈했을 때 플레이하는 레인지로, 솔버가 같은 스팟에서 보여주는 것과 같습니다. 포맷, 스택, 자리를 고르세요.",
       "14bb 이하는 푸시/폴드 내시 솔브이고, 그보다 깊으면 솔버 결과에 맞춘 차트로 추정한 값입니다.",
