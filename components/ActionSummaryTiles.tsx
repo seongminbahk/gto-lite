@@ -20,17 +20,17 @@ export function ActionSummaryTiles({ hands }: { hands: HandFrequency[] }) {
   const tiles = ACTION_KEYS.filter((key) => combos[key] > 0.001);
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-1.5">
       <div className="flex gap-2">
         {tiles.map((key) => (
-          <div key={key} className="min-w-0 flex-1 rounded-xl bg-surface px-3 py-2.5">
+          <div key={key} className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-xl bg-surface px-3 py-1.5">
             <div className="flex items-center gap-1.5 text-xs text-ink-muted">
               <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: ACTION_COLORS[key] }} />
               {t.actionLegend[key]}
             </div>
-            <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-x-2">
-              <span className="text-xl font-bold tabular-nums text-ink">{formatPercent(combos[key] / TOTAL_COMBOS)}</span>
-              <span className="text-xs tabular-nums text-ink-faint">{t.common.combos(combos[key].toFixed(1))}</span>
+            <div className="flex flex-wrap items-baseline justify-end gap-x-2">
+              <span className="text-lg font-bold tabular-nums text-ink">{formatPercent(combos[key] / TOTAL_COMBOS)}</span>
+              <span className="hidden text-xs tabular-nums text-ink-faint sm:inline">{t.common.combos(combos[key].toFixed(1))}</span>
             </div>
           </div>
         ))}

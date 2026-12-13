@@ -48,7 +48,7 @@ interface ActionButtonsProps {
 
 function ActionButtons({ actions, onClick, compact }: ActionButtonsProps) {
   const t = useMessages();
-  const base = `rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold transition-colors pointer-coarse:min-h-9 ${
+  const base = `rounded-lg px-2.5 py-1 text-left text-xs font-semibold transition-colors pointer-coarse:min-h-9 ${
     compact ? "hover:bg-raised" : "bg-raised hover:bg-raised-strong"
   }`;
   return (
@@ -88,7 +88,7 @@ export function SeatBox(props: SeatBoxProps) {
       data-testid="seat-box"
       data-kind={props.kind}
       data-position={position}
-      className={`flex shrink-0 flex-col gap-1.5 rounded-xl p-2.5 ${
+      className={`flex shrink-0 flex-col gap-1 rounded-xl px-2.5 py-2 ${
         isActive
           ? "min-w-[124px] bg-surface ring-1 ring-inset ring-accent/70"
           : isFolded

@@ -54,7 +54,7 @@ export function HandCell({ hand, frequency, isSelected, onClick }: HandCellProps
         </div>
       )}
       <span
-        className={`pointer-events-none absolute inset-0 flex items-center justify-center text-[9px] font-semibold sm:text-[10px] ${
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center text-[9px] font-semibold sm:text-[10px] lg:text-[11px] ${
           inRange ? "" : "text-ink-faint"
         }`}
         style={inRange ? { color: readableTextColor(dominantColor) } : undefined}
