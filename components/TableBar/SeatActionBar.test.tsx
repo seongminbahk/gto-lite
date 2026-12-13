@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { SeatActionBar } from "./SeatActionBar";
 import { TOURNAMENT_8 } from "@/lib/solveEngine/gameFormat";
 import { initialPotState } from "@/lib/solveEngine/potState";
@@ -125,7 +125,7 @@ describe("SeatActionBar", () => {
   });
 
   it("the seat row is non-wrapping and horizontally scrollable, never stacking to a new row", () => {
-    const { container } = render(
+    render(
       <SeatActionBar
         stackBb={100}
         format={TOURNAMENT_8}
@@ -138,7 +138,7 @@ describe("SeatActionBar", () => {
         onQuickAction={noop}
       />,
     );
-    const row = container.firstElementChild as HTMLElement;
+    const row = screen.getByTestId("seat-row");
     expect(row.className).toContain("flex-nowrap");
     expect(row.className).toContain("overflow-x-auto");
     expect(row.className).not.toContain("flex-wrap");
@@ -189,8 +189,8 @@ describe("SeatActionBar", () => {
       onRevisit: noop,
       onQuickAction: noop,
     };
-    const { container, rerender } = render(<SeatActionBar {...props} actionPath={threeBetBackToUtg.slice(0, 7)} loading={true} />);
-    const row = container.firstElementChild as HTMLElement;
+    const { rerender } = render(<SeatActionBar {...props} actionPath={threeBetBackToUtg.slice(0, 7)} loading={true} />);
+    const row = screen.getByTestId("seat-row");
     Object.defineProperty(row, "scrollWidth", { configurable: true, value: 1800 });
 
     rerender(<SeatActionBar {...props} loading={true} />);
@@ -219,5 +219,35 @@ describe("SeatActionBar", () => {
     const trailing = screen.getByTestId("trailing-marker");
     // The trailing marker comes after every seat box in document order.
     expect(boxes[boxes.length - 1].compareDocumentPosition(trailing) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+  it("fades whichever edge of the row has seats scrolled past it, so a phone shows there's more to swipe to", () => {
+    // jsdom lays nothing out, so the row is given a phone's width and a longer run of seats.
+    const sizes = { clientWidth: 390, scrollWidth: 900 };
+    const restore = Object.entries(sizes).map(([key, value]) => {
+      const spy = vi.spyOn(HTMLElement.prototype, key as keyof typeof sizes, "get").mockReturnValue(value);
+      return () => spy.mockRestore();
+    });
+    render(
+      <SeatActionBar
+        stackBb={100}
+        format={TOURNAMENT_8}
+        actionPath={[]}
+        activeSeat="UTG"
+        availableActions={computeAvailableActions("UTG", initialPotState(), 100)}
+        loading={false}
+        onAction={noop}
+        onRevisit={noop}
+        onQuickAction={noop}
+      />,
+    );
+    const row = screen.getByTestId("seat-row");
+    expect(screen.getByTestId("seat-row-fade-start")).toHaveClass("opacity-0");
+    expect(screen.getByTestId("seat-row-fade-end")).toHaveClass("opacity-100");
+
+    row.scrollLeft = 510;
+    fireEvent.scroll(row);
+    expect(screen.getByTestId("seat-row-fade-start")).toHaveClass("opacity-100");
+    expect(screen.getByTestId("seat-row-fade-end")).toHaveClass("opacity-0");
+    restore.forEach((r) => r());
   });
 });
