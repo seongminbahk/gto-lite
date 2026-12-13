@@ -27,8 +27,9 @@ export function pageAlternates(locale: Locale, path: string): NonNullable<Metada
 /** What every page in one language starts from; the preview image and icons come from the files in app/. */
 export function rootMetadata(locale: Locale): Metadata {
   const { title, description } = siteCopy(locale);
-  // Search Console's HTML-tag check, only when the site is verified that way rather than by DNS.
+  // Search engines' HTML-tag ownership checks: Google Search Console (when not verified by DNS) and Naver Search Advisor.
   const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+  const naverVerification = process.env.NAVER_SITE_VERIFICATION;
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: title, template: `%s · ${SITE_NAME}` },
@@ -36,7 +37,14 @@ export function rootMetadata(locale: Locale): Metadata {
     applicationName: SITE_NAME,
     openGraph: { type: "website", siteName: SITE_NAME, title, description, url: localePath(locale, "/"), locale: OG_LOCALE[locale] },
     twitter: { card: "summary_large_image", title, description },
-    ...(googleVerification ? { verification: { google: googleVerification } } : {}),
+    ...(googleVerification || naverVerification
+      ? {
+          verification: {
+            ...(googleVerification ? { google: googleVerification } : {}),
+            ...(naverVerification ? { other: { "naver-site-verification": naverVerification } } : {}),
+          },
+        }
+      : {}),
   };
 }
 
