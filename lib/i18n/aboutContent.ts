@@ -26,7 +26,7 @@ export interface AboutContent {
  * the limits from the solver's code: when either changes, this changes.
  */
 const en: AboutContent = {
-  title: "About gtoLite",
+  title: "About GTOLite",
   lead: "A free poker study tool. It shows preflop ranges for tournaments and cash games, and solves postflop spots between two players right in your browser. No sign-up.",
   sections: [
     {
@@ -96,7 +96,7 @@ const en: AboutContent = {
       id: "disclaimer",
       heading: "Good to know",
       paragraphs: [
-        "gtoLite is an independent project for study. It is not affiliated with any poker site or solver company. Check your poker site's rules before using any tool while you play.",
+        "GTOLite is an independent project for study. It is not affiliated with any poker site or solver company. Check your poker site's rules before using any tool while you play.",
       ],
     },
     {
@@ -110,7 +110,7 @@ const en: AboutContent = {
 };
 
 const ko: AboutContent = {
-  title: "gtoLite 소개",
+  title: "GTOLite 소개",
   lead: "무료 포커 학습 도구입니다. 토너먼트와 캐시 게임의 프리플랍 레인지를 보여 주고, 두 명이 남은 포스트플랍 스팟을 브라우저 안에서 바로 풉니다. 가입은 필요 없습니다.",
   sections: [
     {
@@ -180,7 +180,7 @@ const ko: AboutContent = {
       id: "disclaimer",
       heading: "알아 둘 점",
       paragraphs: [
-        "gtoLite는 학습을 위한 개인 프로젝트입니다. 어떤 포커 사이트나 솔버 회사와도 관계가 없습니다. 플레이 중에 도구를 쓰기 전에 이용하는 포커 사이트의 규정을 확인하세요.",
+        "GTOLite는 학습을 위한 개인 프로젝트입니다. 어떤 포커 사이트나 솔버 회사와도 관계가 없습니다. 플레이 중에 도구를 쓰기 전에 이용하는 포커 사이트의 규정을 확인하세요.",
       ],
     },
     {

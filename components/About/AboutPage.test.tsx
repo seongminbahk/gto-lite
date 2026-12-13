@@ -10,11 +10,11 @@ afterEach(() => {
 describe("AboutPage", () => {
   it("explains the tool, with ways back to the solver and out to the issue tracker", () => {
     render(<AboutPage />);
-    expect(screen.getByRole("heading", { level: 1, name: "About gtoLite" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "About GTOLite" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "How accurate it is" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "What it doesn't do" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open the solver" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: /gtoLite/ })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: /GTOLite/ })).toHaveAttribute("href", "/");
     expect(screen.getByRole("link", { name: "Open an issue on GitHub" })).toHaveAttribute("href", "https://github.com/seongminbahk/gto-lite/issues");
   });
 
@@ -26,7 +26,7 @@ describe("AboutPage", () => {
   it("switches to Korean with the header's language buttons", () => {
     render(<AboutPage />);
     fireEvent.click(screen.getByRole("button", { name: "한" }));
-    expect(screen.getByRole("heading", { level: 1, name: "gtoLite 소개" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "GTOLite 소개" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "솔버 열기" })).toBeInTheDocument();
   });
 });

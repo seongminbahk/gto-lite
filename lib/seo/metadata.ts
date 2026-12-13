@@ -71,11 +71,11 @@ export function homeMetadata(locale: Locale): Metadata {
   return pageMetadata(locale, "/", undefined, siteCopy(locale).description);
 }
 
-// The English page title is "About · gtoLite"; Korean reads the same way, rather than naming the site twice.
+// The English page title is "About · GTOLite"; Korean reads the same way, rather than naming the site twice.
 const ABOUT_TITLE: Record<Locale, string> = { en: "About", ko: "소개" };
 
 const ABOUT_DESCRIPTION: Record<Locale, string> = {
-  en: "How gtoLite makes its preflop ranges and solves postflop, how accurate it is, and what it doesn't do.",
+  en: "How GTOLite makes its preflop ranges and solves postflop, how accurate it is, and what it doesn't do.",
   ko: aboutContent("ko").lead,
 };
 

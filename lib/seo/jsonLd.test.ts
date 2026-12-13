@@ -7,7 +7,7 @@ describe("softwareApplicationJsonLd", () => {
     expect(parsed).toMatchObject({
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "gtoLite",
+      name: "GTOLite",
       applicationCategory: "GameApplication",
       operatingSystem: "Web browser",
       inLanguage: ["en", "ko"],
@@ -18,8 +18,12 @@ describe("softwareApplicationJsonLd", () => {
 
   it("names the site for search results, at the home page's address", () => {
     const site = websiteJsonLd();
-    expect(site).toMatchObject({ "@type": "WebSite", name: "gtoLite" });
+    expect(site).toMatchObject({ "@type": "WebSite", name: "GTOLite" });
     expect(site.url).toMatch(/^https?:\/\/[^/]+\/$/);
+  });
+
+  it("keeps the old spellings as alternate names, so the rename doesn't lose search history", () => {
+    expect(websiteJsonLd().alternateName).toEqual(expect.arrayContaining(["gtoLite", "gtolite", "GTO Lite"]));
   });
 
   it("escapes < so a string can't close the script tag", () => {

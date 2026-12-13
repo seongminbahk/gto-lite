@@ -1,16 +1,16 @@
 **English** | [한국어](README.ko.md)
 
-# gtoLite
+# GTOLite
 
 Poker ranges and a postflop solver in your browser. Free and open source, no sign-up.
 
 **Try it: [gtolite.com](https://gtolite.com)** · [Preflop range charts](https://gtolite.com/ranges) · [한국어 사이트](https://gtolite.com/ko)
 
-![A flop solved in gtoLite: the button's strategy on K72 rainbow after the big blind checks](docs/screenshot.jpg)
+![A flop solved in GTOLite: the button's strategy on K72 rainbow after the big blind checks](docs/screenshot.jpg)
 
-## Why gtoLite?
+## Why GTOLite?
 
-Solvers are how poker is studied now, but the good ones cost money, and most need an install or a sign-up before you see a single range. gtoLite opens in a browser tab and answers in seconds.
+Solvers are how poker is studied now, but the good ones cost money, and most need an install or a sign-up before you see a single range. GTOLite opens in a browser tab and answers in seconds.
 
 It does not replace a full solver. It trades some accuracy for speed and ease, and says how much.
 
@@ -60,4 +60,4 @@ The postflop solver is C++ (`native/solver/`) and its compiled WebAssembly is co
 
 [AGPL-3.0](LICENSE). You may use, modify and redistribute the code; if you distribute a modified version or run one as a network service, you must publish its source under the same license.
 
-gtoLite is an independent study project, not affiliated with any poker site or solver company.
+GTOLite is an independent study project, not affiliated with any poker site or solver company.

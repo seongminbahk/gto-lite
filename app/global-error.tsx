@@ -1,5 +1,7 @@
 "use client"; // Error boundaries must be Client Components
 
+import { SITE_NAME } from "@/lib/siteUrl";
+
 /**
  * Replaces the root layout when it fails, so it brings its own document and
  * styles: the app's stylesheet and fonts aren't there to lean on, and neither
@@ -23,7 +25,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        <title>Something went wrong · gtoLite</title>
+        <title>{`Something went wrong · ${SITE_NAME}`}</title>
         <h1 style={{ margin: 0, fontSize: 20 }}>Something went wrong</h1>
         <p style={{ margin: 0, fontSize: 15, color: "#8b919a" }}>The page hit an unexpected error. Trying again usually fixes it.</p>
         <button

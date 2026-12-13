@@ -27,7 +27,7 @@ export function websiteJsonLd(): Record<string, unknown> {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
-    alternateName: ["GTO Lite", "gto lite"],
+    alternateName: ["GTO Lite", "gtoLite", "gtolite", "gto lite"],
     url: `${siteUrl()}/`,
     inLanguage: ["en", "ko"],
   };

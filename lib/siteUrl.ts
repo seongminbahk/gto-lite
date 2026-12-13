@@ -10,7 +10,7 @@ export function siteUrl(): string {
   return vercel ? `https://${vercel}` : "http://localhost:3000";
 }
 
-export const SITE_NAME = "gtoLite";
+export const SITE_NAME = "GTOLite";
 export const SITE_TAGLINE = "Poker ranges and a postflop solver in your browser";
 export const SITE_DESCRIPTION =
   "Free poker study tool: tournament and cash preflop ranges with ICM, and a postflop GTO solver that runs in your browser.";
