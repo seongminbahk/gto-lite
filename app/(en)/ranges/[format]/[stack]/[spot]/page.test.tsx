@@ -20,6 +20,8 @@ describe("range spot page", () => {
     expect(html).toMatch(/href="\/\?[^"]*s=20[^"]*p=fffff/);
     expect(html).toContain('href="/ranges/mtt/40bb/btn-open"');
     expect(html).toContain('href="/ranges/mtt/20bb/co-open"');
+    // Visual-first layout: the 13x13 chart sits above the reading summary copy.
+    expect(html.indexOf('data-testid="hand-cell"')).toBeLessThan(html.indexOf("when everyone folds to the BTN"));
   });
 
   it("names its canonical address and its Korean twin", async () => {

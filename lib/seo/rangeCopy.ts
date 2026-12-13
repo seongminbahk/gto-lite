@@ -54,6 +54,13 @@ export interface RangeCopy {
   compareLine: (page: SpotPage, c: SpotComparison) => string;
   mixedHeading: string;
   mixedHint: string;
+  howToReadHeading: string;
+  weakestHeading: string;
+  foldLabel: string;
+  playedLabel: string;
+  combosOf: (played: number) => string;
+  sourceBadge: Record<"exact" | "estimated", string>;
+  sourceTitle: Record<"exact" | "estimated", string>;
   faqHeading: string;
   faq: (page: SpotPage, stats: RangeStats, edges: EdgeQuestion[], stackComparison: SpotComparison | null) => FaqItem[];
   index: {
@@ -178,6 +185,13 @@ const en: RangeCopy = {
   },
   mixedHeading: "Hands played part of the time",
   mixedHint: "How often each is played; the rest of the time it folds.",
+  howToReadHeading: "How to read this range",
+  weakestHeading: "Weakest hands played",
+  foldLabel: "Fold",
+  playedLabel: "Played",
+  combosOf: (played) => `${Math.round(played)} of 1,326 combos`,
+  sourceBadge: { exact: "Nash", estimated: "Estimated" },
+  sourceTitle: SOURCE_EN,
   faqHeading: "Questions",
   faq: (p, s, edges, stackComparison) => {
     const vs = p.kind === "vs-open";
@@ -303,6 +317,13 @@ const ko: RangeCopy = {
   },
   mixedHeading: "일부 빈도로만 플레이하는 핸드",
   mixedHint: "플레이하는 빈도입니다. 나머지는 폴드합니다.",
+  howToReadHeading: "이 레인지 읽는 법",
+  weakestHeading: "가장 약하게 플레이하는 핸드",
+  foldLabel: "폴드",
+  playedLabel: "플레이",
+  combosOf: (played) => `1,326콤보 중 ${Math.round(played)}콤보`,
+  sourceBadge: { exact: "내시", estimated: "추정값" },
+  sourceTitle: SOURCE_KO,
   faqHeading: "자주 묻는 질문",
   faq: (p, s, edges, stackComparison) => {
     const vs = p.kind === "vs-open";
