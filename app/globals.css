@@ -4,30 +4,36 @@
 @custom-variant dark (&);
 
 @theme inline {
-  --color-canvas: #0b0d10;
-  --color-sunken: #0f1216;
-  --color-surface: #12151a;
-  --color-raised: #1a1e24;
-  --color-line: #1e2228;
-  --color-line-strong: #2a2f37;
-  --color-ink: #e8eaed;
-  --color-ink-muted: #8b919a;
-  --color-ink-faint: #7a818c;
-  --color-accent: #4fb98e;
+  /* Soft neutral darks with one clear blue for actions. */
+  --color-canvas: #17171c;
+  --color-sunken: #1b1b21;
+  --color-surface: #202027;
+  --color-raised: #2c2c35;
+  --color-raised-strong: #36363f;
+  --color-line: #2a2a32;
+  --color-line-strong: #3a3a44;
+  --color-ink: #f2f2f5;
+  --color-ink-muted: #a2a2ab;
+  --color-ink-faint: #85858f;
+  --color-accent: #3182f6;
+  --color-accent-strong: #1b64da;
 
   --color-background: var(--color-canvas);
   --color-foreground: var(--color-ink);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-pretendard);
   --font-mono: var(--font-geist-mono);
 
+  /* Four steps: data (xs), body (sm), lead (base), titles (xl, 2xl). Weights: 400 body, 600 labels, 700 titles. */
   --text-xs: 11px;
   --text-xs--line-height: 16px;
-  --text-sm: 13px;
-  --text-sm--line-height: 18px;
-  --text-base: 15px;
-  --text-base--line-height: 22px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
   --text-xl: 20px;
-  --text-xl--line-height: 26px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 26px;
+  --text-2xl--line-height: 34px;
 }
 
 html {
@@ -37,6 +43,7 @@ html {
 body {
   background: var(--color-canvas);
   color: var(--color-ink);
-  font-family: var(--font-geist-sans), sans-serif;
+  font-family: var(--font-pretendard), system-ui, sans-serif;
+  letter-spacing: -0.01em;
   font-size: 13px;
 }

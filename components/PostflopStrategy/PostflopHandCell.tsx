@@ -44,7 +44,7 @@ export function PostflopHandCell({
   const tooltip = inRange ? [hand, ...tooltipLines].join("\n") : `${hand}\n${t.solve.notInRange}`;
 
   // The label sits on whichever action fills most of the cell, unless one is isolated (a faint fill on the dark cell).
-  const dominantColor = segments.reduce((a, b) => (b.value > a.value ? b : a), { value: 0, color: "#1a1e24", label: "" }).color;
+  const dominantColor = segments.reduce((a, b) => (b.value > a.value ? b : a), { value: 0, color: "#2c2c35", label: "" }).color;
   const labelColor = isolatedActionIndex !== null ? "#f9fafb" : readableTextColor(dominantColor);
 
   const isolatedColor = isolatedActionIndex !== null ? colors[isolatedActionIndex] : null;
@@ -55,8 +55,8 @@ export function PostflopHandCell({
       type="button"
       disabled={!inRange}
       onClick={onClick}
-      className={`relative block h-full w-full overflow-hidden rounded-[2px] disabled:cursor-default ${inRange ? "bg-raised" : "bg-sunken"} ${
-        isSelected ? "ring-[1.5px] ring-accent" : ""
+      className={`relative block h-full w-full overflow-hidden rounded-[4px] disabled:cursor-default ${inRange ? "bg-raised" : "bg-sunken"} ${
+        isSelected ? "ring-2 ring-ink" : ""
       }`}
       title={tooltip}
       data-hand={hand}

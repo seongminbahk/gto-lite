@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { AboutLink, AppHeader } from "@/components/AppHeader";
-import { FirstVisitHint } from "@/components/FirstVisitHint";
 import { ShareButton } from "@/components/ShareButton";
 import { SettingsButton } from "@/components/Settings/SettingsButton";
 import { SettingsDialog } from "@/components/Settings/SettingsDialog";
@@ -22,6 +21,7 @@ import { SEAT_ORDER } from "@/lib/actionTree/seatOrder";
 import { PostflopPanel } from "@/components/PostflopBoard/PostflopPanel";
 import { HandResolvedNotice } from "@/components/HandResolvedNotice";
 import { useMessages } from "@/lib/i18n/locale";
+import { BUTTON_GHOST, BUTTON_PRIMARY, BUTTON_SM } from "@/lib/ui/buttons";
 import { DEFAULT_SETTINGS, EMPTY_LINE, encodeSpot, withSpot, type PostflopLine, type PreflopStep, type Spot } from "@/lib/share/spotLink";
 import { initialSpot, storeSettings } from "@/lib/share/storedSettings";
 import type { ActionType, Position } from "@/types/rangeData";
@@ -86,8 +86,6 @@ function DefaultSolverPreview({ response }: { response: SolveResponse }) {
         <SettingsButton format={format} rake={rake.structure} icm={icm} stackBb={stackBb} onClick={noop} />
       </AppHeader>
 
-      <FirstVisitHint staticPreview />
-
       <SeatActionBar
         stackBb={stackBb}
         format={format}
@@ -103,7 +101,7 @@ function DefaultSolverPreview({ response }: { response: SolveResponse }) {
       <section className="flex flex-col gap-2 lg:min-h-0 lg:flex-1 lg:overflow-hidden">
         <div className="flex items-center justify-between gap-3">
           <SourceBadge source={response.source} icm={response.icm} />
-          <span className="font-mono text-xs tabular-nums text-ink-muted">
+          <span className="text-xs font-medium tabular-nums text-ink-muted">
             {t.preflop.pot(response.potBb.toFixed(1))}
             {response.availableActions.call && t.preflop.toCall(response.availableActions.call.amountBb.toFixed(1))}
           </span>
@@ -181,17 +179,6 @@ function SolverApp({ initial, defaultResponse }: { initial: Spot; defaultRespons
     handleNewHand();
   }
 
-  /** Opens a starter spot without overwriting the user's remembered table settings. */
-  function handleSelectSpot(spot: Spot) {
-    setSettingsOpen(false);
-    setStackBb(spot.settings.stackBb);
-    setFormat(spot.settings.format);
-    setRake(spot.settings.rake);
-    setIcm(spot.settings.icm);
-    setRequestPath(spot.path);
-    setPostflopLine(spot.postflop);
-  }
-
   function handleAction(action: ActionType) {
     if (current?.kind !== "success") return;
     goTo([...requestPath, { actor: current.data.heroPosition, action }]);
@@ -236,8 +223,6 @@ function SolverApp({ initial, defaultResponse }: { initial: Spot; defaultRespons
         <SettingsDialog format={format} rake={rake} icm={icm} stackBb={stackBb} onApply={handleSettingsApply} onClose={() => setSettingsOpen(false)} />
       )}
 
-      {requestPath.length === 0 && <FirstVisitHint onSelectSpot={handleSelectSpot} activeQuery={spotQuery} />}
-
       <SeatActionBar
         stackBb={stackBb}
         format={format}
@@ -263,14 +248,14 @@ function SolverApp({ initial, defaultResponse }: { initial: Spot; defaultRespons
           <button
             type="button"
             onClick={() => setAttempt((n) => n + 1)}
-            className="rounded bg-accent px-3 py-1.5 text-sm font-medium text-canvas pointer-coarse:min-h-11"
+            className={`${BUTTON_PRIMARY} ${BUTTON_SM}`}
           >
             {t.common.retry}
           </button>
           <button
             type="button"
             onClick={handleNewHand}
-            className="rounded px-3 py-1.5 text-sm text-ink-muted hover:bg-raised hover:text-ink pointer-coarse:min-h-11"
+            className={`${BUTTON_GHOST} ${BUTTON_SM}`}
           >
             {t.common.newHand}
           </button>
@@ -325,7 +310,7 @@ function SolverApp({ initial, defaultResponse }: { initial: Spot; defaultRespons
         <section className="flex flex-col gap-2 lg:min-h-0 lg:flex-1 lg:overflow-hidden">
           <div className="flex items-center justify-between gap-3">
             <SourceBadge source={current.data.source} icm={current.data.icm} />
-            <span className="font-mono text-xs tabular-nums text-ink-muted">
+            <span className="text-xs font-medium tabular-nums text-ink-muted">
               {t.preflop.pot(current.data.potBb.toFixed(1))}
               {current.data.availableActions.call && t.preflop.toCall(current.data.availableActions.call.amountBb.toFixed(1))}
             </span>

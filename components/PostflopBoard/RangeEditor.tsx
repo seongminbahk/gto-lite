@@ -84,7 +84,7 @@ export function RangeEditor({ label, initial, chart, onApply, onCancel }: RangeE
           type="button"
           onClick={() => onApply(weights)}
           disabled={error !== null}
-          className={`${BUTTON} bg-accent font-medium text-canvas disabled:opacity-50`}
+          className={`${BUTTON} bg-accent font-semibold text-white hover:bg-accent-strong disabled:opacity-50`}
         >
           {t.ranges.apply}
         </button>

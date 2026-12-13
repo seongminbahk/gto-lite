@@ -17,7 +17,7 @@ export function WeightCell({ hand, weight, onClick }: WeightCellProps) {
     <button
       type="button"
       onClick={onClick}
-      className={`relative block h-full w-full overflow-hidden rounded-[2px] ${inRange ? "bg-raised" : "bg-sunken"} ${onClick ? "cursor-pointer" : "cursor-default"}`}
+      className={`relative block h-full w-full overflow-hidden rounded-[4px] ${inRange ? "bg-raised" : "bg-sunken"} ${onClick ? "cursor-pointer" : "cursor-default"}`}
       title={`${hand} ${Math.round(weight * 100)}%`}
       data-hand={hand}
       data-weight={weight}

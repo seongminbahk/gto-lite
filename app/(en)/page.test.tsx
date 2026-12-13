@@ -5,7 +5,7 @@ import Home, { metadata } from "./page";
 import KoreanHome, { metadata as koMetadata } from "../(ko)/ko/page";
 
 describe("home page on the server", () => {
-  it("puts the opening range chart, value proposition, starter links, and intro in the HTML", () => {
+  it("puts the opening range chart and intro in the HTML, with no quick-start box", () => {
     const html = renderToString(<Home />);
     expect(html).toMatch(/<h1[^>]*>Free GTO poker solver: preflop ranges, ICM and postflop<\/h1>/);
     expect(html).toContain("push/fold Nash ranges");
@@ -13,8 +13,8 @@ describe("home page on the server", () => {
     expect(html).toContain('href="/flops"');
     expect(html).toContain('href="/learn"');
     expect(html).toContain(">BTN open, 100bb cash</a>");
-    expect(html).toContain("Free GTO solver");
-    expect(html).toContain("f=cash-6&amp;p=fffrfc&amp;b=Ks7d2c");
+    expect(html).not.toContain("Free GTO solver");
+    expect(html).not.toContain("f=cash-6&amp;p=fffrfc&amp;b=Ks7d2c");
     expect(html).toContain("AA");
     expect(html).toContain("UTG");
     expect(html).not.toContain("Loading…");
@@ -32,8 +32,8 @@ describe("home page on the server", () => {
     expect(html).toContain('href="/ko/flops"');
     expect(html).toContain('href="/ko/learn"');
     expect(html).toContain(">100bb 캐시 BTN 오픈</a>");
-    expect(html).toContain("무료 GTO 솔버");
-    expect(html).toContain('href="/ko?f=cash-6&amp;p=fffrfc&amp;b=Ks7d2c"');
+    expect(html).not.toContain("무료 GTO 솔버");
+    expect(html).not.toContain('href="/ko?f=cash-6&amp;p=fffrfc&amp;b=Ks7d2c"');
     expect(html).toContain("AA");
     expect(html).not.toContain("불러오는 중…");
   });

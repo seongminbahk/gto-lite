@@ -166,7 +166,7 @@ export function PostflopPanel(props: PostflopPanelProps) {
           <button
             type="button"
             onClick={props.onNewHand}
-            className={`${ENDED_BUTTON} bg-accent font-medium text-canvas`}
+            className={`${ENDED_BUTTON} bg-accent font-semibold text-white hover:bg-accent-strong`}
           >
             {t.common.newHand}
           </button>

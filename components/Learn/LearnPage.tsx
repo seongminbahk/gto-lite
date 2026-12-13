@@ -45,7 +45,7 @@ export function LearnPage({ locale }: { locale: Locale }) {
                   {c.links.map((l, i) => (
                     <span key={l.path}>
                       {i > 0 && ", "}
-                      <Link href={localePath(locale, l.path)} className="text-accent underline-offset-2 hover:underline">
+                      <Link href={localePath(locale, l.path)} className="font-semibold text-accent underline-offset-4 hover:underline">
                         {l.label[locale]}
                       </Link>
                     </span>

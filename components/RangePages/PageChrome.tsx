@@ -33,7 +33,7 @@ function PopularSpots() {
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
         {featuredLinks(locale).map((link) => (
           <li key={link.path}>
-            <Link href={localePath(locale, link.path)} className="text-accent underline-offset-2 hover:underline">
+            <Link href={localePath(locale, link.path)} className="font-semibold text-accent underline-offset-4 hover:underline">
               {link.label}
             </Link>
           </li>

@@ -23,7 +23,7 @@ export function GridSkeleton() {
           style={GRID_STYLE}
         >
           {CELLS.map((i) => (
-            <div key={i} className="rounded-[2px] bg-sunken" />
+            <div key={i} className="rounded-[4px] bg-sunken" />
           ))}
         </div>
       </div>

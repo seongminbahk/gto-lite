@@ -39,8 +39,8 @@ export function HandCell({ hand, frequency, isSelected, onClick }: HandCellProps
     <button
       type="button"
       onClick={onClick}
-      className={`relative block h-full w-full cursor-default overflow-hidden rounded-[2px] ${inRange ? "bg-raised" : "bg-sunken"} ${
-        isSelected ? "max-lg:ring-[1.5px] max-lg:ring-accent" : ""
+      className={`relative block h-full w-full cursor-default overflow-hidden rounded-[4px] ${inRange ? "bg-raised" : "bg-sunken"} ${
+        isSelected ? "max-lg:ring-2 max-lg:ring-ink" : ""
       }`}
       title={tooltip}
       data-hand={hand}
@@ -54,7 +54,7 @@ export function HandCell({ hand, frequency, isSelected, onClick }: HandCellProps
         </div>
       )}
       <span
-        className={`pointer-events-none absolute inset-0 flex items-center justify-center text-[9px] font-medium sm:text-[10px] ${
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center text-[9px] font-semibold sm:text-[10px] ${
           inRange ? "" : "text-ink-faint"
         }`}
         style={inRange ? { color: readableTextColor(dominantColor) } : undefined}

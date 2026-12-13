@@ -54,7 +54,7 @@ export function FlopSpotPage({ locale, page, data, all }: { locale: Locale; page
             {line}
           </p>
         ))}
-        <a href={`${href("/")}?${solverQuery}`} className="self-start rounded bg-accent px-3 py-1.5 text-sm font-medium text-canvas pointer-coarse:min-h-11">
+        <a href={`${href("/")}?${solverQuery}`} className="self-start rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-strong pointer-coarse:min-h-11">
           {copy.openInSolver}
         </a>
       </div>
@@ -64,7 +64,7 @@ export function FlopSpotPage({ locale, page, data, all }: { locale: Locale; page
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           {rangePagesForFlop(page.spot).map((range) => (
             <li key={spotPath(range)}>
-              <Link href={href(spotPath(range))} className="text-accent underline-offset-2 hover:underline">
+              <Link href={href(spotPath(range))} className="font-semibold text-accent underline-offset-4 hover:underline">
                 {rangeCopy(locale).spotLink(range)}
               </Link>
             </li>

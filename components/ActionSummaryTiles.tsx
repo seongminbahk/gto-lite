@@ -21,21 +21,21 @@ export function ActionSummaryTiles({ hands }: { hands: HandFrequency[] }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex gap-1">
+      <div className="flex gap-2">
         {tiles.map((key) => (
-          <div key={key} className="min-w-0 flex-1 px-2 py-1">
+          <div key={key} className="min-w-0 flex-1 rounded-xl bg-surface px-3 py-2.5">
             <div className="flex items-center gap-1.5 text-xs text-ink-muted">
-              <span className="h-2 w-2 shrink-0 rounded-[2px] ring-1 ring-line-strong" style={{ backgroundColor: ACTION_COLORS[key] }} />
+              <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: ACTION_COLORS[key] }} />
               {t.actionLegend[key]}
             </div>
             <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-x-2">
-              <span className="font-mono text-xl font-medium tabular-nums text-ink">{formatPercent(combos[key] / TOTAL_COMBOS)}</span>
-              <span className="font-mono text-xs tabular-nums text-ink-faint">{t.common.combos(combos[key].toFixed(1))}</span>
+              <span className="text-xl font-bold tabular-nums text-ink">{formatPercent(combos[key] / TOTAL_COMBOS)}</span>
+              <span className="text-xs tabular-nums text-ink-faint">{t.common.combos(combos[key].toFixed(1))}</span>
             </div>
           </div>
         ))}
       </div>
-      <div className="flex h-1 overflow-hidden rounded-[1px] bg-raised">
+      <div className="flex h-1.5 overflow-hidden rounded-full bg-raised">
         {tiles
           .filter((key) => key !== "fold")
           .map((key) => (

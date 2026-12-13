@@ -56,7 +56,7 @@ export function HandResolvedNotice({ reason, potBb, liveSeats, rangeLoadFailed, 
       <button
         type="button"
         onClick={onNewHand}
-        className="w-full self-start rounded bg-accent px-3 py-1.5 text-sm font-medium text-canvas pointer-coarse:min-h-11 sm:w-auto"
+        className="w-full self-start rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-strong pointer-coarse:min-h-11 sm:w-auto"
       >
         {t.common.newHand}
       </button>

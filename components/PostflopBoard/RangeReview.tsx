@@ -61,7 +61,7 @@ export function RangeReview({ ranges, onEdit, onContinue }: RangeReviewProps) {
       <button
         type="button"
         onClick={onContinue}
-        className="sticky bottom-2 shrink-0 rounded bg-accent px-3 py-2 text-sm font-medium text-canvas shadow-lg pointer-coarse:min-h-11 lg:static lg:shadow-none"
+        className="sticky bottom-2 shrink-0 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-strong shadow-lg pointer-coarse:min-h-11 lg:static lg:shadow-none"
       >
         {t.ranges.continue}
       </button>
@@ -80,7 +80,7 @@ export function RangeSummaryLine({ ranges, onReview }: RangeSummaryLineProps) {
   return (
     <p data-testid="range-summary" className="flex flex-wrap items-center gap-x-2 text-xs text-ink-muted">
       <span>{ranges.map((range) => t.ranges.summary(range.label, range.edited)).join(" · ")}</span>
-      <button type="button" onClick={onReview} className="text-accent underline-offset-2 hover:underline">
+      <button type="button" onClick={onReview} className="font-semibold text-accent underline-offset-4 hover:underline">
         {t.ranges.review}
       </button>
     </p>

@@ -67,10 +67,10 @@ export function RangeSpotPage({
           </p>
         ))}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <a href={solverHref} className="inline-block rounded bg-accent px-3 py-1.5 text-sm font-medium text-canvas pointer-coarse:min-h-11">
+          <a href={solverHref} className="inline-block rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-strong pointer-coarse:min-h-11">
             {copy.openInSolver}
           </a>
-          <Link href={href("/about#preflop")} className="text-sm text-accent underline-offset-2 hover:underline">
+          <Link href={href("/about#preflop")} className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
             {copy.howMade}
           </Link>
         </div>
@@ -95,7 +95,7 @@ export function RangeSpotPage({
           {comparisons.map((c) => (
             <p key={spotPath(c.other)} className="text-sm text-ink-muted">
               {copy.compareLine(page, c)}{" "}
-              <Link href={href(spotPath(c.other))} className="text-accent underline-offset-2 hover:underline">
+              <Link href={href(spotPath(c.other))} className="font-semibold text-accent underline-offset-4 hover:underline">
                 {c.other.stackBb !== page.stackBb ? `${c.other.stackBb}bb` : copy.seatChip(c.other)}
               </Link>
             </p>
@@ -183,7 +183,7 @@ function FlopLinks({ locale, page }: { locale: Locale; page: SpotPage }) {
           </div>
         );
       })}
-      <Link href={href(FLOPS_INDEX_PATH)} className="text-sm text-accent underline-offset-2 hover:underline">
+      <Link href={href(FLOPS_INDEX_PATH)} className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
         {copy.allFlops} →
       </Link>
     </section>

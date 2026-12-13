@@ -48,8 +48,8 @@ interface ActionButtonsProps {
 
 function ActionButtons({ actions, onClick, compact }: ActionButtonsProps) {
   const t = useMessages();
-  const base = `rounded px-2 py-1 text-left text-xs font-medium pointer-coarse:min-h-9 ${
-    compact ? "hover:bg-raised" : "bg-raised hover:bg-line-strong"
+  const base = `rounded-lg px-2.5 py-1.5 text-left text-xs font-semibold transition-colors pointer-coarse:min-h-9 ${
+    compact ? "hover:bg-raised" : "bg-raised hover:bg-raised-strong"
   }`;
   return (
     <>
@@ -88,17 +88,17 @@ export function SeatBox(props: SeatBoxProps) {
       data-testid="seat-box"
       data-kind={props.kind}
       data-position={position}
-      className={`flex shrink-0 flex-col gap-1 rounded-md p-2 ${
+      className={`flex shrink-0 flex-col gap-1.5 rounded-xl p-2.5 ${
         isActive
-          ? "min-w-[120px] bg-surface shadow-[inset_0_0_0_1px_var(--color-line-strong),inset_2px_0_0_var(--color-accent)]"
+          ? "min-w-[124px] bg-surface ring-1 ring-inset ring-accent/70"
           : isFolded
             ? "min-w-[76px] opacity-60"
             : "min-w-[92px]"
       }`}
     >
       <div className="flex items-baseline justify-between gap-2 text-xs">
-        <span className="font-semibold text-ink">{position}</span>
-        <span className="font-mono tabular-nums text-ink-faint">{stackBb}</span>
+        <span className="text-sm font-bold text-ink">{position}</span>
+        <span className="font-medium tabular-nums text-ink-faint">{stackBb}</span>
       </div>
 
       {props.kind === "history" && (
@@ -106,7 +106,7 @@ export function SeatBox(props: SeatBoxProps) {
           <button
             type="button"
             onClick={props.onRevisit}
-            className="rounded py-0.5 text-left text-xs text-ink-muted hover:text-ink"
+            className="rounded-lg py-0.5 text-left text-xs font-medium text-ink-muted hover:text-ink"
             title={t.preflop.undoHere}
           >
             {t.action(describeAction(props.action))}

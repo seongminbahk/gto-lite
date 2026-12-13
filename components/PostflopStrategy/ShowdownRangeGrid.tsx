@@ -39,7 +39,7 @@ export function ShowdownRangeGrid({ startRange, endRange, color }: ShowdownRange
           <div
             data-hand={hand}
             data-testid="showdown-cell"
-            className={`relative h-full w-full overflow-hidden rounded-[2px] ${reached ? "bg-raised" : "bg-sunken"}`}
+            className={`relative h-full w-full overflow-hidden rounded-[4px] ${reached ? "bg-raised" : "bg-sunken"}`}
             title={reached ? t.solve.reachesHere(hand, (share * 100).toFixed(1)) : undefined}
           >
             {reached && <div className="absolute inset-y-0 left-0" style={{ width: `${share * 100}%`, backgroundColor: color }} />}

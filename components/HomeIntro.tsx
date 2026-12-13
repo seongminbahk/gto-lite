@@ -8,7 +8,7 @@ import { rangeCopy } from "@/lib/seo/rangeCopy";
 import { siteCopy } from "@/lib/seo/siteCopy";
 import { RANGES_INDEX_PATH } from "@/lib/seo/spotPages";
 
-const LINK = "text-accent underline-offset-2 hover:underline";
+const LINK = "font-semibold text-accent underline-offset-4 hover:underline";
 
 /**
  * What the site is, in words the server renders: below the solver, so the

@@ -321,39 +321,11 @@ describe("Home's address and what the browser remembers", () => {
     expect(stored.get("gtoLite.settings")).toBe(remembered);
   });
 
-  it("shows the value proposition and starter spots until dismissed, and not on the next visit", async () => {
-    const first = render(<Home />);
-    await screen.findAllByRole("button", { name: "Fold" });
-    expect(screen.getByText(/Free GTO solver/)).toBeInTheDocument();
-    const flopLink = screen.getByRole("link", { name: /Solve flop/ });
-    expect(flopLink).toHaveAttribute("href", "/?f=cash-6&p=fffrfc&b=Ks7d2c");
-    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
-    expect(screen.queryByText(/Free GTO solver/)).not.toBeInTheDocument();
-
-    first.unmount();
+  it("opens straight on the table, with no intro box above it", async () => {
     render(<Home />);
     await screen.findAllByRole("button", { name: "Fold" });
     expect(screen.queryByText(/Free GTO solver/)).not.toBeInTheDocument();
-  });
-
-  it("opens a starter spot via its shareable URL without replacing remembered settings", async () => {
-    const remembered = JSON.stringify({ stackBb: 40, format: "tournament-8", rake: "online-std", noFlopNoDrop: true, icm: "chip-ev" });
-    stored.set("gtoLite.settings", remembered);
-    render(<Home />);
-    await screen.findAllByRole("button", { name: "Fold" });
-
-    fireEvent.click(screen.getByRole("link", { name: /20bb ICM bubble/ }));
-    await screen.findAllByRole("button", { name: "Fold" });
-    expect(settingsButton()).toHaveTextContent("20bb");
-    expect(settingsButton()).toHaveTextContent("ICM Bubble");
-    expect(window.location.search).toBe("?s=20&icm=bubble");
-    expect(stored.get("gtoLite.settings")).toBe(remembered);
-
-    fireEvent.click(screen.getByRole("link", { name: /Cash 6-max/ }));
-    await screen.findAllByRole("button", { name: "Fold" });
-    expect(settingsButton()).toHaveTextContent("Cash 6-max");
-    expect(window.location.search).toBe("?f=cash-6");
-    expect(stored.get("gtoLite.settings")).toBe(remembered);
+    expect(screen.queryByRole("region", { name: "Quick start spots" })).not.toBeInTheDocument();
   });
 
   it("renders a server-provided defaultResponse without fetching /api/solve, while remembered settings still fetch", async () => {

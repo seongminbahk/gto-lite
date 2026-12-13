@@ -48,7 +48,7 @@ export function SeatActionBar({
 
   return (
     <div className="relative">
-      <div ref={rowRef} data-testid="seat-row" className="flex flex-nowrap items-start gap-1 overflow-x-auto border-b border-line pb-2">
+      <div ref={rowRef} data-testid="seat-row" className="flex flex-nowrap items-start gap-1 overflow-x-auto pb-2">
         {actionPath.map((entry, globalIndex) => (
           <SeatBox
             key={`h-${globalIndex}`}

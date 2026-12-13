@@ -2,6 +2,7 @@ import type { GameFormat } from "@/lib/solveEngine/gameFormat";
 import { rakeSummary, type RakeStructure } from "@/lib/solveEngine/rake";
 import { isChipEv, type IcmStructure } from "@/lib/solveEngine/icm";
 import { useMessages } from "@/lib/i18n/locale";
+import { BUTTON_SECONDARY, BUTTON_SM } from "@/lib/ui/buttons";
 
 interface SettingsButtonProps {
   format: GameFormat;
@@ -17,7 +18,7 @@ export function SettingsButton({ format, rake, icm, stackBb, onClick }: Settings
     <button
       type="button"
       onClick={onClick}
-      className="flex min-w-0 items-center gap-2 rounded border border-line-strong px-2 py-1 text-sm text-ink-muted hover:bg-raised hover:text-ink pointer-coarse:min-h-9"
+      className={`${BUTTON_SECONDARY} ${BUTTON_SM} min-w-0 font-medium text-ink-muted hover:text-ink`}
     >
       {/* A phone's header has room for the short name only, and cuts even that off rather than push the gear out. */}
       <span className="min-w-0 truncate">

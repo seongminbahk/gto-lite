@@ -27,10 +27,10 @@ export function AboutPage() {
         <h1 className="text-xl font-semibold tracking-tight text-ink">{content.title}</h1>
         <p className="text-base text-ink">{content.lead}</p>
         <div>
-          <Link href={home} className="inline-block rounded bg-accent px-3 py-1.5 text-sm font-medium text-canvas pointer-coarse:min-h-11">
+          <Link href={home} className="inline-block rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-strong pointer-coarse:min-h-11">
             {content.openSolver}
           </Link>
-          <Link href={ranges} className="ml-3 inline-block text-sm text-accent underline-offset-2 hover:underline">
+          <Link href={ranges} className="ml-3 inline-block text-sm font-semibold text-accent underline-offset-4 hover:underline">
             {rangeCopy(locale).browseCharts}
           </Link>
         </div>
@@ -60,7 +60,7 @@ export function AboutPage() {
             ))}
           {section.id === "feedback" && (
             <p>
-              <a href={FEEDBACK_URL} target="_blank" rel="noreferrer" className="text-base text-accent underline-offset-2 hover:underline">
+              <a href={FEEDBACK_URL} target="_blank" rel="noreferrer" className="text-base font-semibold text-accent underline-offset-4 hover:underline">
                 {content.feedbackLink}
               </a>
             </p>

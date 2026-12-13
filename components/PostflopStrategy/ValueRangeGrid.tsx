@@ -42,9 +42,9 @@ export function ValueRangeGrid({ range, node, view, selectedHand, onSelectHand }
             type="button"
             disabled={!value}
             onClick={() => onSelectHand(selectedHand === hand ? null : hand)}
-            className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[2px] leading-none disabled:cursor-default ${
+            className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-[4px] leading-none disabled:cursor-default ${
               value ? "bg-raised" : "bg-sunken text-ink-faint"
-            } ${selectedHand === hand ? "ring-[1.5px] ring-accent" : ""}`}
+            } ${selectedHand === hand ? "ring-2 ring-ink" : ""}`}
             style={background ? { backgroundColor: background, color: readableTextColor(background) } : undefined}
             title={value ? `${hand}\n${t.solve.views[view]} ${has ? formatValue(shown, view) + unit : "—"}` : `${hand}\n${t.solve.notInRange}`}
             data-hand={hand}

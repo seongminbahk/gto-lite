@@ -21,10 +21,10 @@ export function RangesIndexPage({ locale }: { locale: Locale }) {
             {line}
           </p>
         ))}
-        <Link href={localePath(locale, LEARN_PATH)} className="text-sm text-accent underline-offset-2 hover:underline">
+        <Link href={localePath(locale, LEARN_PATH)} className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
           {LEARN_COPY[locale].heading} →
         </Link>
-        <Link href={localePath(locale, FLOPS_INDEX_PATH)} className="text-sm text-accent underline-offset-2 hover:underline">
+        <Link href={localePath(locale, FLOPS_INDEX_PATH)} className="text-sm font-semibold text-accent underline-offset-4 hover:underline">
           {flopCopy(locale).index.heading} →
         </Link>
       </div>

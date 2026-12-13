@@ -73,7 +73,7 @@ export function BoardPicker({ count, excludedCards = [], title, confirmLabel, on
         type="button"
         disabled={selected.length !== count}
         onClick={() => onConfirm(selected)}
-        className="self-start rounded bg-accent px-3 py-1.5 text-sm font-medium text-canvas disabled:opacity-40 pointer-coarse:min-h-11"
+        className="self-start rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-strong disabled:opacity-40 pointer-coarse:min-h-11"
       >
         {confirmLabel}
       </button>

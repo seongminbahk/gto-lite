@@ -8,7 +8,9 @@ import { FLOPS_INDEX_PATH } from "@/lib/seo/flopPages";
 import { LEARN_PATH } from "@/lib/seo/learnPath";
 import { RANGES_INDEX_PATH } from "@/lib/seo/spotPages";
 
-const LINK = "flex items-center rounded px-2 py-1 text-sm hover:bg-raised hover:text-ink pointer-coarse:min-h-9";
+import { BUTTON_GHOST, BUTTON_SM } from "@/lib/ui/buttons";
+
+const LINK = `${BUTTON_GHOST} ${BUTTON_SM}`;
 
 /** Is the page at `pathname` in the section that starts at `section`? */
 export function inSection(pathname: string, section: string): boolean {
@@ -35,7 +37,7 @@ export function SiteNav() {
               <Link
                 href={link.href}
                 aria-current={current ? "page" : undefined}
-                className={`${LINK} ${current ? "font-medium text-ink" : "text-ink-muted"}`}
+                className={`${LINK} ${current ? "text-ink" : "font-medium"}`}
               >
                 {link.label}
               </Link>

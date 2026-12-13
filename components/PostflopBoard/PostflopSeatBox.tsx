@@ -28,7 +28,7 @@ export function PostflopSeatBox(props: PostflopSeatBoxProps) {
       data-kind={props.kind}
       data-seat={props.seatLabel}
       className={`flex shrink-0 flex-col gap-1 rounded-md p-2 ${
-        isActive ? "bg-surface shadow-[inset_0_0_0_1px_var(--color-line-strong),inset_2px_0_0_var(--color-accent)]" : "min-w-[76px] opacity-70"
+        isActive ? "bg-surface ring-1 ring-inset ring-accent/70" : "min-w-[76px] opacity-70"
       }`}
     >
       <div className="flex items-baseline justify-between gap-2 text-xs">

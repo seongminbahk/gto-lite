@@ -5,8 +5,9 @@ import type { ReactNode } from "react";
 import { SITE_NAME } from "@/lib/siteUrl";
 import { useLocalePath, useMessages } from "@/lib/i18n/locale";
 import { SiteNav } from "./SiteNav";
+import { BUTTON_SECONDARY, BUTTON_SM } from "@/lib/ui/buttons";
 
-const NAME = "shrink-0 text-xl font-semibold tracking-tight text-ink";
+const NAME = "shrink-0 text-xl font-bold tracking-tight text-ink";
 
 /**
  * The bar across the top of every page. `homeLink` makes the name a way back
@@ -18,7 +19,7 @@ export function AppHeader({ homeLink, onHome, children }: { homeLink?: boolean; 
   const t = useMessages();
   const home = useLocalePath("/");
   return (
-    <header className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-line pb-2">
+    <header className="flex flex-wrap items-center gap-x-3 gap-y-1 pb-1">
       {homeLink ? (
         <Link href={home} className={NAME} aria-label={`${SITE_NAME} — ${t.header.home}`}>
           {SITE_NAME}
@@ -39,8 +40,7 @@ export function AppHeader({ homeLink, onHome, children }: { homeLink?: boolean; 
   );
 }
 
-export const HEADER_LINK =
-  "flex shrink-0 items-center gap-1.5 rounded border border-line-strong px-2 py-1 text-sm text-ink-muted hover:bg-raised hover:text-ink pointer-coarse:min-h-9";
+export const HEADER_LINK = `${BUTTON_SECONDARY} ${BUTTON_SM} shrink-0 font-medium text-ink-muted hover:text-ink`;
 
 export function AboutLink() {
   const t = useMessages();

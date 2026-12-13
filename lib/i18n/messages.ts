@@ -3,7 +3,6 @@ import type { IcmId } from "@/lib/solveEngine/icm";
 import type { RakeId } from "@/lib/solveEngine/rake";
 import type { StreetLabel } from "@/components/PostflopBoard/streetLabel";
 import type { RangeTextError } from "@/lib/handRange/rangeText";
-import type { StarterSpotId } from "@/lib/share/starterSpots";
 
 export type Locale = "en" | "ko";
 
@@ -33,19 +32,6 @@ const en = {
     flops: "Flops",
     learn: "Concepts",
     popular: "Popular spots",
-  },
-  hint: {
-    lead: "Free GTO solver",
-    text: "Preflop, ICM, postflop & AI explanations in your browser — no sign-up.",
-    learnMore: "How it works",
-    dismiss: "Dismiss",
-    startersLabel: "Quick start spots",
-    starters: {
-      flop: "Solve flop · BTN vs BB (K72r)",
-      cash6: "Cash 6-max · 100bb",
-      icm20: "20bb ICM bubble",
-      pushFold: "12bb push/fold",
-    } satisfies Record<StarterSpotId, string>,
   },
   settings: {
     title: "Settings",
@@ -261,19 +247,6 @@ const ko: Messages = {
     flops: "플랍 전략",
     learn: "개념",
     popular: "많이 찾는 스팟",
-  },
-  hint: {
-    lead: "무료 GTO 솔버",
-    text: "가입 없이 브라우저에서 프리플랍·ICM·포스트플랍·AI 해설까지.",
-    learnMore: "계산 방식",
-    dismiss: "닫기",
-    startersLabel: "빠른 시작 스팟",
-    starters: {
-      flop: "BTN vs BB 플랍 풀기 (K72r)",
-      cash6: "6맥스 캐시 · 100bb",
-      icm20: "20bb 토너 · ICM",
-      pushFold: "12bb 푸시/폴드",
-    },
   },
   settings: {
     title: "설정",
