@@ -286,9 +286,25 @@ function pickFlopBoard() {
   fireEvent.click(screen.getByRole("button", { name: "Solve flop" }));
 }
 
+// Node's own localStorage shadows jsdom's and is unusable without a file, so each test gets a plain one.
+let stored: Map<string, string>;
 beforeEach(() => {
   solvePostflopInWorker.mockReset();
+  stored = new Map();
+  Object.defineProperty(window, "localStorage", {
+    configurable: true,
+    value: { getItem: (key: string) => stored.get(key) ?? null, setItem: (key: string, value: string) => stored.set(key, value) },
+  });
 });
+
+/** Makes `(pointer: coarse)` match, as on a touch screen, until restored. */
+function touchScreen() {
+  Object.defineProperty(window, "matchMedia", {
+    configurable: true,
+    value: (query: string) => ({ matches: query === "(pointer: coarse)", media: query, addEventListener() {}, removeEventListener() {} }),
+  });
+  return () => Reflect.deleteProperty(window, "matchMedia");
+}
 
 /** Each of hero's two hands takes a different line, so hero's second decision has only one of them left. */
 function heroActsTwiceFlopResult(): PostflopResultMessage {
@@ -407,6 +423,29 @@ describe("PostflopPanel", () => {
     const cores = vi.spyOn(navigator, "hardwareConcurrency", "get").mockReturnValue(4);
     renderPanel(20);
     expect(within(liveStage()).getByRole("checkbox", { name: /Fast flop/ })).toBeChecked();
+    cores.mockRestore();
+  });
+
+  it("starts on the fast flop on a touch screen, however many cores it reports", () => {
+    const cores = vi.spyOn(navigator, "hardwareConcurrency", "get").mockReturnValue(8);
+    const restore = touchScreen();
+    renderPanel(20);
+    expect(within(liveStage()).getByRole("checkbox", { name: /Fast flop/ })).toBeChecked();
+    restore();
+    cores.mockRestore();
+  });
+
+  it("keeps the user's own choice for later hands, over the device's default", () => {
+    const cores = vi.spyOn(navigator, "hardwareConcurrency", "get").mockReturnValue(8);
+    const restore = touchScreen();
+    const { unmount } = renderPanel(20);
+    fireEvent.click(within(liveStage()).getByRole("checkbox", { name: /Fast flop/ }));
+    expect(stored.get("gtoLite.fastFlop")).toBe("0");
+    unmount();
+
+    renderPanel(20);
+    expect(within(liveStage()).getByRole("checkbox", { name: /Fast flop/ })).not.toBeChecked();
+    restore();
     cores.mockRestore();
   });
 

@@ -28,6 +28,7 @@ import { useMessages } from "@/lib/i18n/locale";
 import { weightsOfHands, type RangeWeights } from "@/lib/handRange/rangeText";
 import { RangeReview, RangeSummaryLine, type RangeSeat, type ReviewedRange } from "./RangeReview";
 import { RangeEditor } from "./RangeEditor";
+import { initialFastFlop, rememberFastFlop } from "./fastFlopPreference";
 import { rangeEditsFromLine, rangeEditsToLine, sameRange, withRangeEdits, type RangeEdits } from "./rangeEdits";
 
 interface PostflopPanelProps {
@@ -54,9 +55,6 @@ interface PostflopPanelProps {
   streetBarSlot: HTMLElement | null;
 }
 
-/** At or below this many cores the full flop lookahead passes 10s, so the quick one starts ticked. */
-const FAST_FLOP_MAX_CORES = 4;
-
 const SECONDARY_BUTTON = "rounded border border-line-strong px-3 py-1 text-sm text-ink hover:bg-raised pointer-coarse:min-h-11";
 /** A finished hand's three ways on share one row, each the same size. */
 const ENDED_BUTTON = "rounded px-3 py-1.5 text-center text-sm pointer-coarse:min-h-11";
@@ -78,7 +76,7 @@ export function PostflopPanel(props: PostflopPanelProps) {
     edited: rangeEdits[seat] !== undefined,
   }));
   const { streets, navigate, resetStreet, pickDifferentBoard, confirmBoard } = useStreetStages(withRangeEdits(props, rangeEdits));
-  const [fastFlop, setFastFlop] = useState(() => navigator.hardwareConcurrency <= FAST_FLOP_MAX_CORES);
+  const [fastFlop, setFastFlop] = useState(initialFastFlop);
   const [selectedHand, setSelectedHand] = useState<string | null>(null);
   const [isolatedActionIndex, setIsolatedActionIndex] = useState<number | null>(null);
   const [rangeView, setRangeView] = useState<RangeView>("strategy");
@@ -365,7 +363,10 @@ export function PostflopPanel(props: PostflopPanelProps) {
 
         {live.state.kind === "idle" && !restore.restoring && liveIsFlop && rangesReviewed && editingSeat === null && (
           <label className="flex items-center gap-1.5 text-xs text-ink-muted">
-            <input type="checkbox" checked={fastFlop} onChange={(e) => setFastFlop(e.target.checked)} />
+            <input type="checkbox" checked={fastFlop} onChange={(e) => {
+                setFastFlop(e.target.checked);
+                rememberFastFlop(e.target.checked);
+              }} />
             {t.postflop.fastFlop}
           </label>
         )}
