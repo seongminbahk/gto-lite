@@ -41,7 +41,17 @@ export interface FlopCopy {
   rangesLinkHeading: string;
   /** Over the links to the concepts behind this flop. */
   conceptsHeading: string;
-  index: { title: string; heading: string; description: string; intro: string[] };
+  index: {
+    title: string;
+    heading: string;
+    description: string;
+    lead: string;
+    potLabel: string;
+    aboutHeading: string;
+    textures: Record<"high" | "middle" | "low" | "paired" | "monotone", string>;
+    cardSummary: (rootSeat: string, rootCheckPct: string, ipSeat: string, ipBetPct: string) => string;
+    intro: string[];
+  };
   method: string;
 }
 
@@ -128,6 +138,17 @@ const en: FlopCopy = {
     title: "Flop Strategy by Board — 6-Max Cash, Solved",
     heading: "Flop strategy by board",
     description: "How a solver plays 24 common flops in 100bb 6-max cash, single-raised and 3-bet pots: bet frequency, sizes and strategy by hand strength. Free.",
+    lead: "Pick a pot to scan 24 solved flops grouped by board texture.",
+    potLabel: "Pot type",
+    aboutHeading: "About these flop strategies",
+    textures: {
+      high: "High-card boards",
+      middle: "Middle boards",
+      low: "Low & connected boards",
+      paired: "Paired boards",
+      monotone: "Monotone boards",
+    },
+    cardSummary: (rootSeat, rootCheckPct, ipSeat, ipBetPct) => `${rootSeat} check ${rootCheckPct} · ${ipSeat} bet ${ipBetPct}`,
     intro: [
       "Each page is one flop in one pot, solved by this site's own engine with its default preflop ranges and bet sizes: the same result the solver gives for that flop.",
       "Pick a pot and a flop.",
@@ -206,6 +227,17 @@ const ko: FlopCopy = {
     title: "보드별 홀덤 플랍 전략 — 6맥스 캐시 솔버 결과",
     heading: "보드별 플랍 전략",
     description: "100bb 6맥스 캐시 싱글 레이즈 팟과 3벳 팟에서 자주 나오는 플랍 24개를 솔버가 어떻게 플레이하는지: 벳 빈도, 사이즈, 핸드 강도별 전략. 무료.",
+    lead: "팟을 고르면 보드 질감별로 정리된 24개 플랍 솔버 결과를 한눈에 볼 수 있습니다.",
+    potLabel: "팟 종류",
+    aboutHeading: "이 플랍 전략에 대해",
+    textures: {
+      high: "높은 카드 보드",
+      middle: "중간 보드",
+      low: "낮은·연결 보드",
+      paired: "페어 보드",
+      monotone: "모노톤 보드",
+    },
+    cardSummary: (rootSeat, rootCheckPct, ipSeat, ipBetPct) => `${rootSeat} 체크 ${rootCheckPct} · ${ipSeat} 벳 ${ipBetPct}`,
     intro: [
       "각 페이지는 한 팟의 한 플랍을 이 사이트의 엔진으로 기본 프리플랍 레인지와 벳 사이즈 그대로 푼 결과입니다. 솔버에서 같은 플랍을 열면 나오는 결과와 같습니다.",
       "팟과 플랍을 고르세요.",
