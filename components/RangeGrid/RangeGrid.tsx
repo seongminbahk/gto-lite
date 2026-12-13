@@ -41,7 +41,8 @@ export function RangeGrid({ scenario, alwaysSquare }: RangeGridProps) {
       legend={legend}
       alwaysSquare={alwaysSquare}
       detail={
-        <p data-testid="hand-detail" className="min-h-5 font-mono text-sm tabular-nums text-ink-muted lg:hidden">
+        // A phone shows the chart's top rows with its bottom edge off-screen, so the tapped hand's line stays pinned in view.
+        <p data-testid="hand-detail" className="sticky bottom-0 z-10 min-h-5 bg-canvas py-1.5 font-mono text-sm tabular-nums text-ink-muted lg:hidden">
           {selected ? `${selected.hand}: ${frequencyLine(selected, t)}` : t.preflop.tapHand}
         </p>
       }

@@ -39,6 +39,11 @@ describe("RangeGrid", () => {
     expect(detail).toHaveTextContent("Tap a hand for its frequencies.");
   });
 
+  it("pins the tapped hand's line to the bottom of a phone's screen, where the chart runs past it", () => {
+    render(<RangeGrid scenario={makeScenario()} />);
+    expect(screen.getByTestId("hand-detail")).toHaveClass("sticky", "bottom-0");
+  });
+
   it("gives the raised hand a fully raise-colored bar", () => {
     render(<RangeGrid scenario={makeScenario()} />);
     const aaCell = screen.getAllByTestId("hand-cell").find(
