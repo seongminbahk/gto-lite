@@ -1,13 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { renderToString } from "react-dom/server";
 import { LocaleProvider } from "@/lib/i18n/locale";
+import { siteCopy } from "@/lib/seo/siteCopy";
 import Home, { metadata } from "./page";
 import KoreanHome, { metadata as koMetadata } from "../(ko)/ko/page";
 
 describe("home page on the server", () => {
   it("puts the opening range chart and intro in the HTML, with no quick-start box", () => {
     const html = renderToString(<Home />);
-    expect(html).toMatch(/<h1[^>]*>Free GTO poker solver: preflop ranges, ICM and postflop<\/h1>/);
+    expect(html).toMatch(/<h1[^>]*>GTOLite: free GTO poker solver for preflop ranges, ICM and postflop<\/h1>/);
+    expect(siteCopy("en").title).toMatch(/^GTOLite — /);
+    expect(siteCopy("ko").title).toMatch(/^GTOLite — /);
     expect(html).toContain("push/fold Nash ranges");
     expect(html).toContain('href="/about"');
     expect(html).toContain('href="/flops"');
@@ -27,7 +30,7 @@ describe("home page on the server", () => {
         <KoreanHome />
       </LocaleProvider>,
     );
-    expect(html).toMatch(/<h1[^>]*>무료 GTO 포커 솔버/);
+    expect(html).toMatch(/<h1[^>]*>GTOLite: [^<]*무료 GTO 포커 솔버/);
     expect(html).toContain('href="/ko/about"');
     expect(html).toContain('href="/ko/flops"');
     expect(html).toContain('href="/ko/learn"');

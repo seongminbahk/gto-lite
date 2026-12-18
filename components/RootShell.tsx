@@ -3,7 +3,7 @@ import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import type { Locale } from "@/lib/i18n/messages";
-import { serializeJsonLd, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/seo/jsonLd";
+import { organizationJsonLd, serializeJsonLd, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/seo/jsonLd";
 import "@/app/globals.css";
 
 // Pretendard covers Korean and Latin in one face, so both languages read the same.
@@ -26,6 +26,7 @@ export function RootShell({ lang, children }: { lang: Locale; children: ReactNod
       <body className="min-h-full flex flex-col">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(softwareApplicationJsonLd()) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd()) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd()) }} />
         {children}
         {/* Cookieless page counts, loaded from this origin so the COEP header in next.config.ts lets it through. */}
         <Analytics />

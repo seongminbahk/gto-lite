@@ -1,6 +1,28 @@
 import { REPO_URL, SITE_NAME, siteUrl } from "@/lib/siteUrl";
 import { siteCopy } from "./siteCopy";
 
+const ALTERNATE_NAMES = ["GTO Lite", "gtoLite", "gtolite", "gto lite"];
+
+/**
+ * schema.org Organization: the brand behind the site, with its logo and its
+ * other homes. Search engines learn "GTOLite" as one name from these links,
+ * rather than correcting it to a similar word.
+ */
+export function organizationJsonLd(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${siteUrl()}/#organization`,
+    name: SITE_NAME,
+    alternateName: ALTERNATE_NAMES,
+    url: `${siteUrl()}/`,
+    logo: `${siteUrl()}/icon.png`,
+    sameAs: [REPO_URL],
+  };
+}
+
+const PUBLISHER = () => ({ "@id": `${siteUrl()}/#organization` });
+
 /** schema.org description of the site as a free web app, for search engines. */
 export function softwareApplicationJsonLd(): Record<string, unknown> {
   return {
@@ -15,6 +37,7 @@ export function softwareApplicationJsonLd(): Record<string, unknown> {
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     sameAs: [REPO_URL],
+    publisher: PUBLISHER(),
   };
 }
 
@@ -27,9 +50,10 @@ export function websiteJsonLd(): Record<string, unknown> {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
-    alternateName: ["GTO Lite", "gtoLite", "gtolite", "gto lite"],
+    alternateName: ALTERNATE_NAMES,
     url: `${siteUrl()}/`,
     inLanguage: ["en", "ko"],
+    publisher: PUBLISHER(),
   };
 }
 

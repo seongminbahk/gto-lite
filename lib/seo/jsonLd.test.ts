@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { serializeJsonLd, softwareApplicationJsonLd, websiteJsonLd } from "./jsonLd";
+import { organizationJsonLd, serializeJsonLd, softwareApplicationJsonLd, websiteJsonLd } from "./jsonLd";
 
 describe("softwareApplicationJsonLd", () => {
   it("serializes to valid JSON describing a free web app in two languages", () => {
@@ -24,6 +24,16 @@ describe("softwareApplicationJsonLd", () => {
 
   it("keeps the old spellings as alternate names, so the rename doesn't lose search history", () => {
     expect(websiteJsonLd().alternateName).toEqual(expect.arrayContaining(["gtoLite", "gtolite", "GTO Lite"]));
+  });
+
+  it("describes the brand as one organization that the site and the app point to", () => {
+    const org = organizationJsonLd();
+    expect(org).toMatchObject({ "@type": "Organization", name: "GTOLite" });
+    expect(org.alternateName).toEqual(expect.arrayContaining(["gtolite", "GTO Lite"]));
+    expect(org.logo).toMatch(/\/icon\.png$/);
+    expect(org.sameAs).toEqual([expect.stringMatching(/^https:\/\/github\.com\//)]);
+    expect(websiteJsonLd().publisher).toEqual({ "@id": org["@id"] });
+    expect(softwareApplicationJsonLd().publisher).toEqual({ "@id": org["@id"] });
   });
 
   it("escapes < so a string can't close the script tag", () => {
